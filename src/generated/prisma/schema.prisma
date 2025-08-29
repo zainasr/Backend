@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id                  String                @id @default(uuid())
+  name                String
+  userId              String
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  fileVersions        FileVersion[]
+  user                User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ProjectChatMessages ProjectChatMessages[]
+  ProjectDB           ProjectDB?
+  ProjectS3Service    ProjectS3Service?
+  ProjectSandbox      ProjectSandbox?
+}
+
+model User {
+  id       String    @id @default(uuid())
+  clerkId  String    @unique
+  projects Project[]
+}
+
+model FileVersion {
+  id            String   @id @default(uuid())
+  projectId     String
+  versionNumber Int
+  s3Path        String
+  filesManifest Json?
+  createdAt     DateTime @default(now())
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, versionNumber])
+}
+
+model ProjectChatMessages {
+  id        String      @id @default(uuid())
+  message   String
+  role      MessageRole
+  type      MessageType @default(USER_QUERY)
+  projectId String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime
+  Project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectDB {
+  id             String   @id
+  projectId      String   @unique
+  dbProvider     String   @default("postgresql")
+  dbUrl          String
+  isSchemaSynced Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime
+  Project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectS3Service {
+  id              String   @id @default(uuid())
+  projectId       String   @unique
+  s3BucketPath    String
+  lastGoodVersion Int      @default(1)
+  hasInitialSync  Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime
+  latestVersion   Int
+  Project         Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectSandbox {
+  id                String        @id @default(uuid())
+  projectId         String        @unique
+  sandboxId         String
+  sandboxStatus     SandboxStatus @default(NEED_SETUP)
+  sandboxCreatedAt  DateTime?
+  sandboxExpiresAt  DateTime?
+  sandboxTemplateId String        @default("lov-clone")
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime
+  Project           Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+enum MessageType {
+  USER_QUERY
+  ASSISTANT_RESPONSE
+}
+
+enum SandboxStatus {
+  NEED_SETUP
+  READY
+  EXPIRED
+  ERROR
+}
