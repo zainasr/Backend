@@ -1,8 +1,7 @@
 import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
 import { SystemMessage } from "@langchain/core/messages";
 import { SYSTEM_PROMPT } from "../agents/prompts";
-import { workflow } from "../agents/workflow";
-import { Checkpoint, Messages } from "@langchain/langgraph";
+import { Messages } from "@langchain/langgraph";
 import prisma from "./prisma";
 
 // Use fromConnString method as per official docs
@@ -190,12 +189,16 @@ export async function updateLatestCheckpoint(
 }
 
 export const fetchLatestCheckpointfromDb = async (threadId: string) => {
-  const latestCheckpoint = await prisma.checkpoints.findMany({
+  // Use ORDER BY and LIMIT for better performance
+  const latestCheckpoint = await prisma.checkpoints.findFirst({
     where: {
       thread_id: threadId,
       parent_checkpoint_id: { not: null },
     },
+    orderBy: {
+      checkpoint_id: "desc", // Get the newest first
+    },
   });
-  console.log("all checkpoints", latestCheckpoint);
-  return latestCheckpoint[latestCheckpoint.length - 1];
+
+  return latestCheckpoint;
 };
