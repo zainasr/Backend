@@ -48,6 +48,26 @@ export type ProjectS3Service = $Result.DefaultSelection<Prisma.$ProjectS3Service
  * 
  */
 export type ProjectSandbox = $Result.DefaultSelection<Prisma.$ProjectSandboxPayload>
+/**
+ * Model checkpoint_blobs
+ * 
+ */
+export type checkpoint_blobs = $Result.DefaultSelection<Prisma.$checkpoint_blobsPayload>
+/**
+ * Model checkpoint_migrations
+ * 
+ */
+export type checkpoint_migrations = $Result.DefaultSelection<Prisma.$checkpoint_migrationsPayload>
+/**
+ * Model checkpoint_writes
+ * 
+ */
+export type checkpoint_writes = $Result.DefaultSelection<Prisma.$checkpoint_writesPayload>
+/**
+ * Model checkpoints
+ * 
+ */
+export type checkpoints = $Result.DefaultSelection<Prisma.$checkpointsPayload>
 
 /**
  * Enums
@@ -284,6 +304,46 @@ export class PrismaClient<
     * ```
     */
   get projectSandbox(): Prisma.ProjectSandboxDelegate<ExtArgs>;
+
+  /**
+   * `prisma.checkpoint_blobs`: Exposes CRUD operations for the **checkpoint_blobs** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Checkpoint_blobs
+    * const checkpoint_blobs = await prisma.checkpoint_blobs.findMany()
+    * ```
+    */
+  get checkpoint_blobs(): Prisma.checkpoint_blobsDelegate<ExtArgs>;
+
+  /**
+   * `prisma.checkpoint_migrations`: Exposes CRUD operations for the **checkpoint_migrations** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Checkpoint_migrations
+    * const checkpoint_migrations = await prisma.checkpoint_migrations.findMany()
+    * ```
+    */
+  get checkpoint_migrations(): Prisma.checkpoint_migrationsDelegate<ExtArgs>;
+
+  /**
+   * `prisma.checkpoint_writes`: Exposes CRUD operations for the **checkpoint_writes** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Checkpoint_writes
+    * const checkpoint_writes = await prisma.checkpoint_writes.findMany()
+    * ```
+    */
+  get checkpoint_writes(): Prisma.checkpoint_writesDelegate<ExtArgs>;
+
+  /**
+   * `prisma.checkpoints`: Exposes CRUD operations for the **checkpoints** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Checkpoints
+    * const checkpoints = await prisma.checkpoints.findMany()
+    * ```
+    */
+  get checkpoints(): Prisma.checkpointsDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -731,7 +791,11 @@ export namespace Prisma {
     ProjectChatMessages: 'ProjectChatMessages',
     ProjectDB: 'ProjectDB',
     ProjectS3Service: 'ProjectS3Service',
-    ProjectSandbox: 'ProjectSandbox'
+    ProjectSandbox: 'ProjectSandbox',
+    checkpoint_blobs: 'checkpoint_blobs',
+    checkpoint_migrations: 'checkpoint_migrations',
+    checkpoint_writes: 'checkpoint_writes',
+    checkpoints: 'checkpoints'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -747,7 +811,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "project" | "user" | "fileVersion" | "projectChatMessages" | "projectDB" | "projectS3Service" | "projectSandbox"
+      modelProps: "project" | "user" | "fileVersion" | "projectChatMessages" | "projectDB" | "projectS3Service" | "projectSandbox" | "checkpoint_blobs" | "checkpoint_migrations" | "checkpoint_writes" | "checkpoints"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1241,6 +1305,286 @@ export namespace Prisma {
           }
         }
       }
+      checkpoint_blobs: {
+        payload: Prisma.$checkpoint_blobsPayload<ExtArgs>
+        fields: Prisma.checkpoint_blobsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.checkpoint_blobsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.checkpoint_blobsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>
+          }
+          findFirst: {
+            args: Prisma.checkpoint_blobsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.checkpoint_blobsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>
+          }
+          findMany: {
+            args: Prisma.checkpoint_blobsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>[]
+          }
+          create: {
+            args: Prisma.checkpoint_blobsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>
+          }
+          createMany: {
+            args: Prisma.checkpoint_blobsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.checkpoint_blobsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>[]
+          }
+          delete: {
+            args: Prisma.checkpoint_blobsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>
+          }
+          update: {
+            args: Prisma.checkpoint_blobsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>
+          }
+          deleteMany: {
+            args: Prisma.checkpoint_blobsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.checkpoint_blobsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.checkpoint_blobsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_blobsPayload>
+          }
+          aggregate: {
+            args: Prisma.Checkpoint_blobsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCheckpoint_blobs>
+          }
+          groupBy: {
+            args: Prisma.checkpoint_blobsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Checkpoint_blobsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.checkpoint_blobsCountArgs<ExtArgs>
+            result: $Utils.Optional<Checkpoint_blobsCountAggregateOutputType> | number
+          }
+        }
+      }
+      checkpoint_migrations: {
+        payload: Prisma.$checkpoint_migrationsPayload<ExtArgs>
+        fields: Prisma.checkpoint_migrationsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.checkpoint_migrationsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.checkpoint_migrationsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>
+          }
+          findFirst: {
+            args: Prisma.checkpoint_migrationsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.checkpoint_migrationsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>
+          }
+          findMany: {
+            args: Prisma.checkpoint_migrationsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>[]
+          }
+          create: {
+            args: Prisma.checkpoint_migrationsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>
+          }
+          createMany: {
+            args: Prisma.checkpoint_migrationsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.checkpoint_migrationsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>[]
+          }
+          delete: {
+            args: Prisma.checkpoint_migrationsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>
+          }
+          update: {
+            args: Prisma.checkpoint_migrationsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>
+          }
+          deleteMany: {
+            args: Prisma.checkpoint_migrationsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.checkpoint_migrationsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.checkpoint_migrationsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_migrationsPayload>
+          }
+          aggregate: {
+            args: Prisma.Checkpoint_migrationsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCheckpoint_migrations>
+          }
+          groupBy: {
+            args: Prisma.checkpoint_migrationsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Checkpoint_migrationsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.checkpoint_migrationsCountArgs<ExtArgs>
+            result: $Utils.Optional<Checkpoint_migrationsCountAggregateOutputType> | number
+          }
+        }
+      }
+      checkpoint_writes: {
+        payload: Prisma.$checkpoint_writesPayload<ExtArgs>
+        fields: Prisma.checkpoint_writesFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.checkpoint_writesFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.checkpoint_writesFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>
+          }
+          findFirst: {
+            args: Prisma.checkpoint_writesFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.checkpoint_writesFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>
+          }
+          findMany: {
+            args: Prisma.checkpoint_writesFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>[]
+          }
+          create: {
+            args: Prisma.checkpoint_writesCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>
+          }
+          createMany: {
+            args: Prisma.checkpoint_writesCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.checkpoint_writesCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>[]
+          }
+          delete: {
+            args: Prisma.checkpoint_writesDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>
+          }
+          update: {
+            args: Prisma.checkpoint_writesUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>
+          }
+          deleteMany: {
+            args: Prisma.checkpoint_writesDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.checkpoint_writesUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.checkpoint_writesUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpoint_writesPayload>
+          }
+          aggregate: {
+            args: Prisma.Checkpoint_writesAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCheckpoint_writes>
+          }
+          groupBy: {
+            args: Prisma.checkpoint_writesGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Checkpoint_writesGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.checkpoint_writesCountArgs<ExtArgs>
+            result: $Utils.Optional<Checkpoint_writesCountAggregateOutputType> | number
+          }
+        }
+      }
+      checkpoints: {
+        payload: Prisma.$checkpointsPayload<ExtArgs>
+        fields: Prisma.checkpointsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.checkpointsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.checkpointsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>
+          }
+          findFirst: {
+            args: Prisma.checkpointsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.checkpointsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>
+          }
+          findMany: {
+            args: Prisma.checkpointsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>[]
+          }
+          create: {
+            args: Prisma.checkpointsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>
+          }
+          createMany: {
+            args: Prisma.checkpointsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.checkpointsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>[]
+          }
+          delete: {
+            args: Prisma.checkpointsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>
+          }
+          update: {
+            args: Prisma.checkpointsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>
+          }
+          deleteMany: {
+            args: Prisma.checkpointsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.checkpointsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.checkpointsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$checkpointsPayload>
+          }
+          aggregate: {
+            args: Prisma.CheckpointsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCheckpoints>
+          }
+          groupBy: {
+            args: Prisma.checkpointsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CheckpointsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.checkpointsCountArgs<ExtArgs>
+            result: $Utils.Optional<CheckpointsCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1488,6 +1832,8 @@ export namespace Prisma {
     userId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    threadId: string | null
+    latestCheckpointId: string | null
   }
 
   export type ProjectMaxAggregateOutputType = {
@@ -1496,6 +1842,8 @@ export namespace Prisma {
     userId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    threadId: string | null
+    latestCheckpointId: string | null
   }
 
   export type ProjectCountAggregateOutputType = {
@@ -1504,6 +1852,8 @@ export namespace Prisma {
     userId: number
     createdAt: number
     updatedAt: number
+    threadId: number
+    latestCheckpointId: number
     _all: number
   }
 
@@ -1514,6 +1864,8 @@ export namespace Prisma {
     userId?: true
     createdAt?: true
     updatedAt?: true
+    threadId?: true
+    latestCheckpointId?: true
   }
 
   export type ProjectMaxAggregateInputType = {
@@ -1522,6 +1874,8 @@ export namespace Prisma {
     userId?: true
     createdAt?: true
     updatedAt?: true
+    threadId?: true
+    latestCheckpointId?: true
   }
 
   export type ProjectCountAggregateInputType = {
@@ -1530,6 +1884,8 @@ export namespace Prisma {
     userId?: true
     createdAt?: true
     updatedAt?: true
+    threadId?: true
+    latestCheckpointId?: true
     _all?: true
   }
 
@@ -1611,6 +1967,8 @@ export namespace Prisma {
     userId: string
     createdAt: Date
     updatedAt: Date
+    threadId: string | null
+    latestCheckpointId: string | null
     _count: ProjectCountAggregateOutputType | null
     _min: ProjectMinAggregateOutputType | null
     _max: ProjectMaxAggregateOutputType | null
@@ -1636,6 +1994,8 @@ export namespace Prisma {
     userId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    threadId?: boolean
+    latestCheckpointId?: boolean
     fileVersions?: boolean | Project$fileVersionsArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     ProjectChatMessages?: boolean | Project$ProjectChatMessagesArgs<ExtArgs>
@@ -1651,6 +2011,8 @@ export namespace Prisma {
     userId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    threadId?: boolean
+    latestCheckpointId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
@@ -1660,6 +2022,8 @@ export namespace Prisma {
     userId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    threadId?: boolean
+    latestCheckpointId?: boolean
   }
 
   export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1691,6 +2055,8 @@ export namespace Prisma {
       userId: string
       createdAt: Date
       updatedAt: Date
+      threadId: string | null
+      latestCheckpointId: string | null
     }, ExtArgs["result"]["project"]>
     composites: {}
   }
@@ -2095,6 +2461,8 @@ export namespace Prisma {
     readonly userId: FieldRef<"Project", 'String'>
     readonly createdAt: FieldRef<"Project", 'DateTime'>
     readonly updatedAt: FieldRef<"Project", 'DateTime'>
+    readonly threadId: FieldRef<"Project", 'String'>
+    readonly latestCheckpointId: FieldRef<"Project", 'String'>
   }
     
 
@@ -8302,6 +8670,3602 @@ export namespace Prisma {
 
 
   /**
+   * Model checkpoint_blobs
+   */
+
+  export type AggregateCheckpoint_blobs = {
+    _count: Checkpoint_blobsCountAggregateOutputType | null
+    _min: Checkpoint_blobsMinAggregateOutputType | null
+    _max: Checkpoint_blobsMaxAggregateOutputType | null
+  }
+
+  export type Checkpoint_blobsMinAggregateOutputType = {
+    thread_id: string | null
+    checkpoint_ns: string | null
+    channel: string | null
+    version: string | null
+    type: string | null
+    blob: Buffer | null
+  }
+
+  export type Checkpoint_blobsMaxAggregateOutputType = {
+    thread_id: string | null
+    checkpoint_ns: string | null
+    channel: string | null
+    version: string | null
+    type: string | null
+    blob: Buffer | null
+  }
+
+  export type Checkpoint_blobsCountAggregateOutputType = {
+    thread_id: number
+    checkpoint_ns: number
+    channel: number
+    version: number
+    type: number
+    blob: number
+    _all: number
+  }
+
+
+  export type Checkpoint_blobsMinAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    channel?: true
+    version?: true
+    type?: true
+    blob?: true
+  }
+
+  export type Checkpoint_blobsMaxAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    channel?: true
+    version?: true
+    type?: true
+    blob?: true
+  }
+
+  export type Checkpoint_blobsCountAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    channel?: true
+    version?: true
+    type?: true
+    blob?: true
+    _all?: true
+  }
+
+  export type Checkpoint_blobsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoint_blobs to aggregate.
+     */
+    where?: checkpoint_blobsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_blobs to fetch.
+     */
+    orderBy?: checkpoint_blobsOrderByWithRelationInput | checkpoint_blobsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: checkpoint_blobsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_blobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_blobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned checkpoint_blobs
+    **/
+    _count?: true | Checkpoint_blobsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Checkpoint_blobsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Checkpoint_blobsMaxAggregateInputType
+  }
+
+  export type GetCheckpoint_blobsAggregateType<T extends Checkpoint_blobsAggregateArgs> = {
+        [P in keyof T & keyof AggregateCheckpoint_blobs]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCheckpoint_blobs[P]>
+      : GetScalarType<T[P], AggregateCheckpoint_blobs[P]>
+  }
+
+
+
+
+  export type checkpoint_blobsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: checkpoint_blobsWhereInput
+    orderBy?: checkpoint_blobsOrderByWithAggregationInput | checkpoint_blobsOrderByWithAggregationInput[]
+    by: Checkpoint_blobsScalarFieldEnum[] | Checkpoint_blobsScalarFieldEnum
+    having?: checkpoint_blobsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Checkpoint_blobsCountAggregateInputType | true
+    _min?: Checkpoint_blobsMinAggregateInputType
+    _max?: Checkpoint_blobsMaxAggregateInputType
+  }
+
+  export type Checkpoint_blobsGroupByOutputType = {
+    thread_id: string
+    checkpoint_ns: string
+    channel: string
+    version: string
+    type: string
+    blob: Buffer | null
+    _count: Checkpoint_blobsCountAggregateOutputType | null
+    _min: Checkpoint_blobsMinAggregateOutputType | null
+    _max: Checkpoint_blobsMaxAggregateOutputType | null
+  }
+
+  type GetCheckpoint_blobsGroupByPayload<T extends checkpoint_blobsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Checkpoint_blobsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Checkpoint_blobsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Checkpoint_blobsGroupByOutputType[P]>
+            : GetScalarType<T[P], Checkpoint_blobsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type checkpoint_blobsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    channel?: boolean
+    version?: boolean
+    type?: boolean
+    blob?: boolean
+  }, ExtArgs["result"]["checkpoint_blobs"]>
+
+  export type checkpoint_blobsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    channel?: boolean
+    version?: boolean
+    type?: boolean
+    blob?: boolean
+  }, ExtArgs["result"]["checkpoint_blobs"]>
+
+  export type checkpoint_blobsSelectScalar = {
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    channel?: boolean
+    version?: boolean
+    type?: boolean
+    blob?: boolean
+  }
+
+
+  export type $checkpoint_blobsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "checkpoint_blobs"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      thread_id: string
+      checkpoint_ns: string
+      channel: string
+      version: string
+      type: string
+      blob: Buffer | null
+    }, ExtArgs["result"]["checkpoint_blobs"]>
+    composites: {}
+  }
+
+  type checkpoint_blobsGetPayload<S extends boolean | null | undefined | checkpoint_blobsDefaultArgs> = $Result.GetResult<Prisma.$checkpoint_blobsPayload, S>
+
+  type checkpoint_blobsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<checkpoint_blobsFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: Checkpoint_blobsCountAggregateInputType | true
+    }
+
+  export interface checkpoint_blobsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['checkpoint_blobs'], meta: { name: 'checkpoint_blobs' } }
+    /**
+     * Find zero or one Checkpoint_blobs that matches the filter.
+     * @param {checkpoint_blobsFindUniqueArgs} args - Arguments to find a Checkpoint_blobs
+     * @example
+     * // Get one Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends checkpoint_blobsFindUniqueArgs>(args: SelectSubset<T, checkpoint_blobsFindUniqueArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Checkpoint_blobs that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {checkpoint_blobsFindUniqueOrThrowArgs} args - Arguments to find a Checkpoint_blobs
+     * @example
+     * // Get one Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends checkpoint_blobsFindUniqueOrThrowArgs>(args: SelectSubset<T, checkpoint_blobsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Checkpoint_blobs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_blobsFindFirstArgs} args - Arguments to find a Checkpoint_blobs
+     * @example
+     * // Get one Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends checkpoint_blobsFindFirstArgs>(args?: SelectSubset<T, checkpoint_blobsFindFirstArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Checkpoint_blobs that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_blobsFindFirstOrThrowArgs} args - Arguments to find a Checkpoint_blobs
+     * @example
+     * // Get one Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends checkpoint_blobsFindFirstOrThrowArgs>(args?: SelectSubset<T, checkpoint_blobsFindFirstOrThrowArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Checkpoint_blobs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_blobsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.findMany()
+     * 
+     * // Get first 10 Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.findMany({ take: 10 })
+     * 
+     * // Only select the `thread_id`
+     * const checkpoint_blobsWithThread_idOnly = await prisma.checkpoint_blobs.findMany({ select: { thread_id: true } })
+     * 
+     */
+    findMany<T extends checkpoint_blobsFindManyArgs>(args?: SelectSubset<T, checkpoint_blobsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Checkpoint_blobs.
+     * @param {checkpoint_blobsCreateArgs} args - Arguments to create a Checkpoint_blobs.
+     * @example
+     * // Create one Checkpoint_blobs
+     * const Checkpoint_blobs = await prisma.checkpoint_blobs.create({
+     *   data: {
+     *     // ... data to create a Checkpoint_blobs
+     *   }
+     * })
+     * 
+     */
+    create<T extends checkpoint_blobsCreateArgs>(args: SelectSubset<T, checkpoint_blobsCreateArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Checkpoint_blobs.
+     * @param {checkpoint_blobsCreateManyArgs} args - Arguments to create many Checkpoint_blobs.
+     * @example
+     * // Create many Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends checkpoint_blobsCreateManyArgs>(args?: SelectSubset<T, checkpoint_blobsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Checkpoint_blobs and returns the data saved in the database.
+     * @param {checkpoint_blobsCreateManyAndReturnArgs} args - Arguments to create many Checkpoint_blobs.
+     * @example
+     * // Create many Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Checkpoint_blobs and only return the `thread_id`
+     * const checkpoint_blobsWithThread_idOnly = await prisma.checkpoint_blobs.createManyAndReturn({ 
+     *   select: { thread_id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends checkpoint_blobsCreateManyAndReturnArgs>(args?: SelectSubset<T, checkpoint_blobsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Checkpoint_blobs.
+     * @param {checkpoint_blobsDeleteArgs} args - Arguments to delete one Checkpoint_blobs.
+     * @example
+     * // Delete one Checkpoint_blobs
+     * const Checkpoint_blobs = await prisma.checkpoint_blobs.delete({
+     *   where: {
+     *     // ... filter to delete one Checkpoint_blobs
+     *   }
+     * })
+     * 
+     */
+    delete<T extends checkpoint_blobsDeleteArgs>(args: SelectSubset<T, checkpoint_blobsDeleteArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Checkpoint_blobs.
+     * @param {checkpoint_blobsUpdateArgs} args - Arguments to update one Checkpoint_blobs.
+     * @example
+     * // Update one Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends checkpoint_blobsUpdateArgs>(args: SelectSubset<T, checkpoint_blobsUpdateArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Checkpoint_blobs.
+     * @param {checkpoint_blobsDeleteManyArgs} args - Arguments to filter Checkpoint_blobs to delete.
+     * @example
+     * // Delete a few Checkpoint_blobs
+     * const { count } = await prisma.checkpoint_blobs.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends checkpoint_blobsDeleteManyArgs>(args?: SelectSubset<T, checkpoint_blobsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Checkpoint_blobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_blobsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends checkpoint_blobsUpdateManyArgs>(args: SelectSubset<T, checkpoint_blobsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Checkpoint_blobs.
+     * @param {checkpoint_blobsUpsertArgs} args - Arguments to update or create a Checkpoint_blobs.
+     * @example
+     * // Update or create a Checkpoint_blobs
+     * const checkpoint_blobs = await prisma.checkpoint_blobs.upsert({
+     *   create: {
+     *     // ... data to create a Checkpoint_blobs
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Checkpoint_blobs we want to update
+     *   }
+     * })
+     */
+    upsert<T extends checkpoint_blobsUpsertArgs>(args: SelectSubset<T, checkpoint_blobsUpsertArgs<ExtArgs>>): Prisma__checkpoint_blobsClient<$Result.GetResult<Prisma.$checkpoint_blobsPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Checkpoint_blobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_blobsCountArgs} args - Arguments to filter Checkpoint_blobs to count.
+     * @example
+     * // Count the number of Checkpoint_blobs
+     * const count = await prisma.checkpoint_blobs.count({
+     *   where: {
+     *     // ... the filter for the Checkpoint_blobs we want to count
+     *   }
+     * })
+    **/
+    count<T extends checkpoint_blobsCountArgs>(
+      args?: Subset<T, checkpoint_blobsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Checkpoint_blobsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Checkpoint_blobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Checkpoint_blobsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Checkpoint_blobsAggregateArgs>(args: Subset<T, Checkpoint_blobsAggregateArgs>): Prisma.PrismaPromise<GetCheckpoint_blobsAggregateType<T>>
+
+    /**
+     * Group by Checkpoint_blobs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_blobsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends checkpoint_blobsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: checkpoint_blobsGroupByArgs['orderBy'] }
+        : { orderBy?: checkpoint_blobsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, checkpoint_blobsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCheckpoint_blobsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the checkpoint_blobs model
+   */
+  readonly fields: checkpoint_blobsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for checkpoint_blobs.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__checkpoint_blobsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the checkpoint_blobs model
+   */ 
+  interface checkpoint_blobsFieldRefs {
+    readonly thread_id: FieldRef<"checkpoint_blobs", 'String'>
+    readonly checkpoint_ns: FieldRef<"checkpoint_blobs", 'String'>
+    readonly channel: FieldRef<"checkpoint_blobs", 'String'>
+    readonly version: FieldRef<"checkpoint_blobs", 'String'>
+    readonly type: FieldRef<"checkpoint_blobs", 'String'>
+    readonly blob: FieldRef<"checkpoint_blobs", 'Bytes'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * checkpoint_blobs findUnique
+   */
+  export type checkpoint_blobsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_blobs to fetch.
+     */
+    where: checkpoint_blobsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_blobs findUniqueOrThrow
+   */
+  export type checkpoint_blobsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_blobs to fetch.
+     */
+    where: checkpoint_blobsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_blobs findFirst
+   */
+  export type checkpoint_blobsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_blobs to fetch.
+     */
+    where?: checkpoint_blobsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_blobs to fetch.
+     */
+    orderBy?: checkpoint_blobsOrderByWithRelationInput | checkpoint_blobsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoint_blobs.
+     */
+    cursor?: checkpoint_blobsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_blobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_blobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoint_blobs.
+     */
+    distinct?: Checkpoint_blobsScalarFieldEnum | Checkpoint_blobsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_blobs findFirstOrThrow
+   */
+  export type checkpoint_blobsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_blobs to fetch.
+     */
+    where?: checkpoint_blobsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_blobs to fetch.
+     */
+    orderBy?: checkpoint_blobsOrderByWithRelationInput | checkpoint_blobsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoint_blobs.
+     */
+    cursor?: checkpoint_blobsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_blobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_blobs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoint_blobs.
+     */
+    distinct?: Checkpoint_blobsScalarFieldEnum | Checkpoint_blobsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_blobs findMany
+   */
+  export type checkpoint_blobsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_blobs to fetch.
+     */
+    where?: checkpoint_blobsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_blobs to fetch.
+     */
+    orderBy?: checkpoint_blobsOrderByWithRelationInput | checkpoint_blobsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing checkpoint_blobs.
+     */
+    cursor?: checkpoint_blobsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_blobs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_blobs.
+     */
+    skip?: number
+    distinct?: Checkpoint_blobsScalarFieldEnum | Checkpoint_blobsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_blobs create
+   */
+  export type checkpoint_blobsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * The data needed to create a checkpoint_blobs.
+     */
+    data: XOR<checkpoint_blobsCreateInput, checkpoint_blobsUncheckedCreateInput>
+  }
+
+  /**
+   * checkpoint_blobs createMany
+   */
+  export type checkpoint_blobsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many checkpoint_blobs.
+     */
+    data: checkpoint_blobsCreateManyInput | checkpoint_blobsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoint_blobs createManyAndReturn
+   */
+  export type checkpoint_blobsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many checkpoint_blobs.
+     */
+    data: checkpoint_blobsCreateManyInput | checkpoint_blobsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoint_blobs update
+   */
+  export type checkpoint_blobsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * The data needed to update a checkpoint_blobs.
+     */
+    data: XOR<checkpoint_blobsUpdateInput, checkpoint_blobsUncheckedUpdateInput>
+    /**
+     * Choose, which checkpoint_blobs to update.
+     */
+    where: checkpoint_blobsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_blobs updateMany
+   */
+  export type checkpoint_blobsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update checkpoint_blobs.
+     */
+    data: XOR<checkpoint_blobsUpdateManyMutationInput, checkpoint_blobsUncheckedUpdateManyInput>
+    /**
+     * Filter which checkpoint_blobs to update
+     */
+    where?: checkpoint_blobsWhereInput
+  }
+
+  /**
+   * checkpoint_blobs upsert
+   */
+  export type checkpoint_blobsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * The filter to search for the checkpoint_blobs to update in case it exists.
+     */
+    where: checkpoint_blobsWhereUniqueInput
+    /**
+     * In case the checkpoint_blobs found by the `where` argument doesn't exist, create a new checkpoint_blobs with this data.
+     */
+    create: XOR<checkpoint_blobsCreateInput, checkpoint_blobsUncheckedCreateInput>
+    /**
+     * In case the checkpoint_blobs was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<checkpoint_blobsUpdateInput, checkpoint_blobsUncheckedUpdateInput>
+  }
+
+  /**
+   * checkpoint_blobs delete
+   */
+  export type checkpoint_blobsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+    /**
+     * Filter which checkpoint_blobs to delete.
+     */
+    where: checkpoint_blobsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_blobs deleteMany
+   */
+  export type checkpoint_blobsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoint_blobs to delete
+     */
+    where?: checkpoint_blobsWhereInput
+  }
+
+  /**
+   * checkpoint_blobs without action
+   */
+  export type checkpoint_blobsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_blobs
+     */
+    select?: checkpoint_blobsSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model checkpoint_migrations
+   */
+
+  export type AggregateCheckpoint_migrations = {
+    _count: Checkpoint_migrationsCountAggregateOutputType | null
+    _avg: Checkpoint_migrationsAvgAggregateOutputType | null
+    _sum: Checkpoint_migrationsSumAggregateOutputType | null
+    _min: Checkpoint_migrationsMinAggregateOutputType | null
+    _max: Checkpoint_migrationsMaxAggregateOutputType | null
+  }
+
+  export type Checkpoint_migrationsAvgAggregateOutputType = {
+    v: number | null
+  }
+
+  export type Checkpoint_migrationsSumAggregateOutputType = {
+    v: number | null
+  }
+
+  export type Checkpoint_migrationsMinAggregateOutputType = {
+    v: number | null
+  }
+
+  export type Checkpoint_migrationsMaxAggregateOutputType = {
+    v: number | null
+  }
+
+  export type Checkpoint_migrationsCountAggregateOutputType = {
+    v: number
+    _all: number
+  }
+
+
+  export type Checkpoint_migrationsAvgAggregateInputType = {
+    v?: true
+  }
+
+  export type Checkpoint_migrationsSumAggregateInputType = {
+    v?: true
+  }
+
+  export type Checkpoint_migrationsMinAggregateInputType = {
+    v?: true
+  }
+
+  export type Checkpoint_migrationsMaxAggregateInputType = {
+    v?: true
+  }
+
+  export type Checkpoint_migrationsCountAggregateInputType = {
+    v?: true
+    _all?: true
+  }
+
+  export type Checkpoint_migrationsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoint_migrations to aggregate.
+     */
+    where?: checkpoint_migrationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_migrations to fetch.
+     */
+    orderBy?: checkpoint_migrationsOrderByWithRelationInput | checkpoint_migrationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: checkpoint_migrationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_migrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_migrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned checkpoint_migrations
+    **/
+    _count?: true | Checkpoint_migrationsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: Checkpoint_migrationsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: Checkpoint_migrationsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Checkpoint_migrationsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Checkpoint_migrationsMaxAggregateInputType
+  }
+
+  export type GetCheckpoint_migrationsAggregateType<T extends Checkpoint_migrationsAggregateArgs> = {
+        [P in keyof T & keyof AggregateCheckpoint_migrations]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCheckpoint_migrations[P]>
+      : GetScalarType<T[P], AggregateCheckpoint_migrations[P]>
+  }
+
+
+
+
+  export type checkpoint_migrationsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: checkpoint_migrationsWhereInput
+    orderBy?: checkpoint_migrationsOrderByWithAggregationInput | checkpoint_migrationsOrderByWithAggregationInput[]
+    by: Checkpoint_migrationsScalarFieldEnum[] | Checkpoint_migrationsScalarFieldEnum
+    having?: checkpoint_migrationsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Checkpoint_migrationsCountAggregateInputType | true
+    _avg?: Checkpoint_migrationsAvgAggregateInputType
+    _sum?: Checkpoint_migrationsSumAggregateInputType
+    _min?: Checkpoint_migrationsMinAggregateInputType
+    _max?: Checkpoint_migrationsMaxAggregateInputType
+  }
+
+  export type Checkpoint_migrationsGroupByOutputType = {
+    v: number
+    _count: Checkpoint_migrationsCountAggregateOutputType | null
+    _avg: Checkpoint_migrationsAvgAggregateOutputType | null
+    _sum: Checkpoint_migrationsSumAggregateOutputType | null
+    _min: Checkpoint_migrationsMinAggregateOutputType | null
+    _max: Checkpoint_migrationsMaxAggregateOutputType | null
+  }
+
+  type GetCheckpoint_migrationsGroupByPayload<T extends checkpoint_migrationsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Checkpoint_migrationsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Checkpoint_migrationsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Checkpoint_migrationsGroupByOutputType[P]>
+            : GetScalarType<T[P], Checkpoint_migrationsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type checkpoint_migrationsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    v?: boolean
+  }, ExtArgs["result"]["checkpoint_migrations"]>
+
+  export type checkpoint_migrationsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    v?: boolean
+  }, ExtArgs["result"]["checkpoint_migrations"]>
+
+  export type checkpoint_migrationsSelectScalar = {
+    v?: boolean
+  }
+
+
+  export type $checkpoint_migrationsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "checkpoint_migrations"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      v: number
+    }, ExtArgs["result"]["checkpoint_migrations"]>
+    composites: {}
+  }
+
+  type checkpoint_migrationsGetPayload<S extends boolean | null | undefined | checkpoint_migrationsDefaultArgs> = $Result.GetResult<Prisma.$checkpoint_migrationsPayload, S>
+
+  type checkpoint_migrationsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<checkpoint_migrationsFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: Checkpoint_migrationsCountAggregateInputType | true
+    }
+
+  export interface checkpoint_migrationsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['checkpoint_migrations'], meta: { name: 'checkpoint_migrations' } }
+    /**
+     * Find zero or one Checkpoint_migrations that matches the filter.
+     * @param {checkpoint_migrationsFindUniqueArgs} args - Arguments to find a Checkpoint_migrations
+     * @example
+     * // Get one Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends checkpoint_migrationsFindUniqueArgs>(args: SelectSubset<T, checkpoint_migrationsFindUniqueArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Checkpoint_migrations that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {checkpoint_migrationsFindUniqueOrThrowArgs} args - Arguments to find a Checkpoint_migrations
+     * @example
+     * // Get one Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends checkpoint_migrationsFindUniqueOrThrowArgs>(args: SelectSubset<T, checkpoint_migrationsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Checkpoint_migrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_migrationsFindFirstArgs} args - Arguments to find a Checkpoint_migrations
+     * @example
+     * // Get one Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends checkpoint_migrationsFindFirstArgs>(args?: SelectSubset<T, checkpoint_migrationsFindFirstArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Checkpoint_migrations that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_migrationsFindFirstOrThrowArgs} args - Arguments to find a Checkpoint_migrations
+     * @example
+     * // Get one Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends checkpoint_migrationsFindFirstOrThrowArgs>(args?: SelectSubset<T, checkpoint_migrationsFindFirstOrThrowArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Checkpoint_migrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_migrationsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.findMany()
+     * 
+     * // Get first 10 Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.findMany({ take: 10 })
+     * 
+     * // Only select the `v`
+     * const checkpoint_migrationsWithVOnly = await prisma.checkpoint_migrations.findMany({ select: { v: true } })
+     * 
+     */
+    findMany<T extends checkpoint_migrationsFindManyArgs>(args?: SelectSubset<T, checkpoint_migrationsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Checkpoint_migrations.
+     * @param {checkpoint_migrationsCreateArgs} args - Arguments to create a Checkpoint_migrations.
+     * @example
+     * // Create one Checkpoint_migrations
+     * const Checkpoint_migrations = await prisma.checkpoint_migrations.create({
+     *   data: {
+     *     // ... data to create a Checkpoint_migrations
+     *   }
+     * })
+     * 
+     */
+    create<T extends checkpoint_migrationsCreateArgs>(args: SelectSubset<T, checkpoint_migrationsCreateArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Checkpoint_migrations.
+     * @param {checkpoint_migrationsCreateManyArgs} args - Arguments to create many Checkpoint_migrations.
+     * @example
+     * // Create many Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends checkpoint_migrationsCreateManyArgs>(args?: SelectSubset<T, checkpoint_migrationsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Checkpoint_migrations and returns the data saved in the database.
+     * @param {checkpoint_migrationsCreateManyAndReturnArgs} args - Arguments to create many Checkpoint_migrations.
+     * @example
+     * // Create many Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Checkpoint_migrations and only return the `v`
+     * const checkpoint_migrationsWithVOnly = await prisma.checkpoint_migrations.createManyAndReturn({ 
+     *   select: { v: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends checkpoint_migrationsCreateManyAndReturnArgs>(args?: SelectSubset<T, checkpoint_migrationsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Checkpoint_migrations.
+     * @param {checkpoint_migrationsDeleteArgs} args - Arguments to delete one Checkpoint_migrations.
+     * @example
+     * // Delete one Checkpoint_migrations
+     * const Checkpoint_migrations = await prisma.checkpoint_migrations.delete({
+     *   where: {
+     *     // ... filter to delete one Checkpoint_migrations
+     *   }
+     * })
+     * 
+     */
+    delete<T extends checkpoint_migrationsDeleteArgs>(args: SelectSubset<T, checkpoint_migrationsDeleteArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Checkpoint_migrations.
+     * @param {checkpoint_migrationsUpdateArgs} args - Arguments to update one Checkpoint_migrations.
+     * @example
+     * // Update one Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends checkpoint_migrationsUpdateArgs>(args: SelectSubset<T, checkpoint_migrationsUpdateArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Checkpoint_migrations.
+     * @param {checkpoint_migrationsDeleteManyArgs} args - Arguments to filter Checkpoint_migrations to delete.
+     * @example
+     * // Delete a few Checkpoint_migrations
+     * const { count } = await prisma.checkpoint_migrations.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends checkpoint_migrationsDeleteManyArgs>(args?: SelectSubset<T, checkpoint_migrationsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Checkpoint_migrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_migrationsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends checkpoint_migrationsUpdateManyArgs>(args: SelectSubset<T, checkpoint_migrationsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Checkpoint_migrations.
+     * @param {checkpoint_migrationsUpsertArgs} args - Arguments to update or create a Checkpoint_migrations.
+     * @example
+     * // Update or create a Checkpoint_migrations
+     * const checkpoint_migrations = await prisma.checkpoint_migrations.upsert({
+     *   create: {
+     *     // ... data to create a Checkpoint_migrations
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Checkpoint_migrations we want to update
+     *   }
+     * })
+     */
+    upsert<T extends checkpoint_migrationsUpsertArgs>(args: SelectSubset<T, checkpoint_migrationsUpsertArgs<ExtArgs>>): Prisma__checkpoint_migrationsClient<$Result.GetResult<Prisma.$checkpoint_migrationsPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Checkpoint_migrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_migrationsCountArgs} args - Arguments to filter Checkpoint_migrations to count.
+     * @example
+     * // Count the number of Checkpoint_migrations
+     * const count = await prisma.checkpoint_migrations.count({
+     *   where: {
+     *     // ... the filter for the Checkpoint_migrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends checkpoint_migrationsCountArgs>(
+      args?: Subset<T, checkpoint_migrationsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Checkpoint_migrationsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Checkpoint_migrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Checkpoint_migrationsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Checkpoint_migrationsAggregateArgs>(args: Subset<T, Checkpoint_migrationsAggregateArgs>): Prisma.PrismaPromise<GetCheckpoint_migrationsAggregateType<T>>
+
+    /**
+     * Group by Checkpoint_migrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_migrationsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends checkpoint_migrationsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: checkpoint_migrationsGroupByArgs['orderBy'] }
+        : { orderBy?: checkpoint_migrationsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, checkpoint_migrationsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCheckpoint_migrationsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the checkpoint_migrations model
+   */
+  readonly fields: checkpoint_migrationsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for checkpoint_migrations.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__checkpoint_migrationsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the checkpoint_migrations model
+   */ 
+  interface checkpoint_migrationsFieldRefs {
+    readonly v: FieldRef<"checkpoint_migrations", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * checkpoint_migrations findUnique
+   */
+  export type checkpoint_migrationsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_migrations to fetch.
+     */
+    where: checkpoint_migrationsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_migrations findUniqueOrThrow
+   */
+  export type checkpoint_migrationsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_migrations to fetch.
+     */
+    where: checkpoint_migrationsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_migrations findFirst
+   */
+  export type checkpoint_migrationsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_migrations to fetch.
+     */
+    where?: checkpoint_migrationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_migrations to fetch.
+     */
+    orderBy?: checkpoint_migrationsOrderByWithRelationInput | checkpoint_migrationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoint_migrations.
+     */
+    cursor?: checkpoint_migrationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_migrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_migrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoint_migrations.
+     */
+    distinct?: Checkpoint_migrationsScalarFieldEnum | Checkpoint_migrationsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_migrations findFirstOrThrow
+   */
+  export type checkpoint_migrationsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_migrations to fetch.
+     */
+    where?: checkpoint_migrationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_migrations to fetch.
+     */
+    orderBy?: checkpoint_migrationsOrderByWithRelationInput | checkpoint_migrationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoint_migrations.
+     */
+    cursor?: checkpoint_migrationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_migrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_migrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoint_migrations.
+     */
+    distinct?: Checkpoint_migrationsScalarFieldEnum | Checkpoint_migrationsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_migrations findMany
+   */
+  export type checkpoint_migrationsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_migrations to fetch.
+     */
+    where?: checkpoint_migrationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_migrations to fetch.
+     */
+    orderBy?: checkpoint_migrationsOrderByWithRelationInput | checkpoint_migrationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing checkpoint_migrations.
+     */
+    cursor?: checkpoint_migrationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_migrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_migrations.
+     */
+    skip?: number
+    distinct?: Checkpoint_migrationsScalarFieldEnum | Checkpoint_migrationsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_migrations create
+   */
+  export type checkpoint_migrationsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * The data needed to create a checkpoint_migrations.
+     */
+    data: XOR<checkpoint_migrationsCreateInput, checkpoint_migrationsUncheckedCreateInput>
+  }
+
+  /**
+   * checkpoint_migrations createMany
+   */
+  export type checkpoint_migrationsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many checkpoint_migrations.
+     */
+    data: checkpoint_migrationsCreateManyInput | checkpoint_migrationsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoint_migrations createManyAndReturn
+   */
+  export type checkpoint_migrationsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many checkpoint_migrations.
+     */
+    data: checkpoint_migrationsCreateManyInput | checkpoint_migrationsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoint_migrations update
+   */
+  export type checkpoint_migrationsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * The data needed to update a checkpoint_migrations.
+     */
+    data: XOR<checkpoint_migrationsUpdateInput, checkpoint_migrationsUncheckedUpdateInput>
+    /**
+     * Choose, which checkpoint_migrations to update.
+     */
+    where: checkpoint_migrationsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_migrations updateMany
+   */
+  export type checkpoint_migrationsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update checkpoint_migrations.
+     */
+    data: XOR<checkpoint_migrationsUpdateManyMutationInput, checkpoint_migrationsUncheckedUpdateManyInput>
+    /**
+     * Filter which checkpoint_migrations to update
+     */
+    where?: checkpoint_migrationsWhereInput
+  }
+
+  /**
+   * checkpoint_migrations upsert
+   */
+  export type checkpoint_migrationsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * The filter to search for the checkpoint_migrations to update in case it exists.
+     */
+    where: checkpoint_migrationsWhereUniqueInput
+    /**
+     * In case the checkpoint_migrations found by the `where` argument doesn't exist, create a new checkpoint_migrations with this data.
+     */
+    create: XOR<checkpoint_migrationsCreateInput, checkpoint_migrationsUncheckedCreateInput>
+    /**
+     * In case the checkpoint_migrations was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<checkpoint_migrationsUpdateInput, checkpoint_migrationsUncheckedUpdateInput>
+  }
+
+  /**
+   * checkpoint_migrations delete
+   */
+  export type checkpoint_migrationsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+    /**
+     * Filter which checkpoint_migrations to delete.
+     */
+    where: checkpoint_migrationsWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_migrations deleteMany
+   */
+  export type checkpoint_migrationsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoint_migrations to delete
+     */
+    where?: checkpoint_migrationsWhereInput
+  }
+
+  /**
+   * checkpoint_migrations without action
+   */
+  export type checkpoint_migrationsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_migrations
+     */
+    select?: checkpoint_migrationsSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model checkpoint_writes
+   */
+
+  export type AggregateCheckpoint_writes = {
+    _count: Checkpoint_writesCountAggregateOutputType | null
+    _avg: Checkpoint_writesAvgAggregateOutputType | null
+    _sum: Checkpoint_writesSumAggregateOutputType | null
+    _min: Checkpoint_writesMinAggregateOutputType | null
+    _max: Checkpoint_writesMaxAggregateOutputType | null
+  }
+
+  export type Checkpoint_writesAvgAggregateOutputType = {
+    idx: number | null
+  }
+
+  export type Checkpoint_writesSumAggregateOutputType = {
+    idx: number | null
+  }
+
+  export type Checkpoint_writesMinAggregateOutputType = {
+    thread_id: string | null
+    checkpoint_ns: string | null
+    checkpoint_id: string | null
+    task_id: string | null
+    idx: number | null
+    channel: string | null
+    type: string | null
+    blob: Buffer | null
+  }
+
+  export type Checkpoint_writesMaxAggregateOutputType = {
+    thread_id: string | null
+    checkpoint_ns: string | null
+    checkpoint_id: string | null
+    task_id: string | null
+    idx: number | null
+    channel: string | null
+    type: string | null
+    blob: Buffer | null
+  }
+
+  export type Checkpoint_writesCountAggregateOutputType = {
+    thread_id: number
+    checkpoint_ns: number
+    checkpoint_id: number
+    task_id: number
+    idx: number
+    channel: number
+    type: number
+    blob: number
+    _all: number
+  }
+
+
+  export type Checkpoint_writesAvgAggregateInputType = {
+    idx?: true
+  }
+
+  export type Checkpoint_writesSumAggregateInputType = {
+    idx?: true
+  }
+
+  export type Checkpoint_writesMinAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    checkpoint_id?: true
+    task_id?: true
+    idx?: true
+    channel?: true
+    type?: true
+    blob?: true
+  }
+
+  export type Checkpoint_writesMaxAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    checkpoint_id?: true
+    task_id?: true
+    idx?: true
+    channel?: true
+    type?: true
+    blob?: true
+  }
+
+  export type Checkpoint_writesCountAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    checkpoint_id?: true
+    task_id?: true
+    idx?: true
+    channel?: true
+    type?: true
+    blob?: true
+    _all?: true
+  }
+
+  export type Checkpoint_writesAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoint_writes to aggregate.
+     */
+    where?: checkpoint_writesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_writes to fetch.
+     */
+    orderBy?: checkpoint_writesOrderByWithRelationInput | checkpoint_writesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: checkpoint_writesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_writes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_writes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned checkpoint_writes
+    **/
+    _count?: true | Checkpoint_writesCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: Checkpoint_writesAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: Checkpoint_writesSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Checkpoint_writesMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Checkpoint_writesMaxAggregateInputType
+  }
+
+  export type GetCheckpoint_writesAggregateType<T extends Checkpoint_writesAggregateArgs> = {
+        [P in keyof T & keyof AggregateCheckpoint_writes]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCheckpoint_writes[P]>
+      : GetScalarType<T[P], AggregateCheckpoint_writes[P]>
+  }
+
+
+
+
+  export type checkpoint_writesGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: checkpoint_writesWhereInput
+    orderBy?: checkpoint_writesOrderByWithAggregationInput | checkpoint_writesOrderByWithAggregationInput[]
+    by: Checkpoint_writesScalarFieldEnum[] | Checkpoint_writesScalarFieldEnum
+    having?: checkpoint_writesScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Checkpoint_writesCountAggregateInputType | true
+    _avg?: Checkpoint_writesAvgAggregateInputType
+    _sum?: Checkpoint_writesSumAggregateInputType
+    _min?: Checkpoint_writesMinAggregateInputType
+    _max?: Checkpoint_writesMaxAggregateInputType
+  }
+
+  export type Checkpoint_writesGroupByOutputType = {
+    thread_id: string
+    checkpoint_ns: string
+    checkpoint_id: string
+    task_id: string
+    idx: number
+    channel: string
+    type: string | null
+    blob: Buffer
+    _count: Checkpoint_writesCountAggregateOutputType | null
+    _avg: Checkpoint_writesAvgAggregateOutputType | null
+    _sum: Checkpoint_writesSumAggregateOutputType | null
+    _min: Checkpoint_writesMinAggregateOutputType | null
+    _max: Checkpoint_writesMaxAggregateOutputType | null
+  }
+
+  type GetCheckpoint_writesGroupByPayload<T extends checkpoint_writesGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Checkpoint_writesGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Checkpoint_writesGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Checkpoint_writesGroupByOutputType[P]>
+            : GetScalarType<T[P], Checkpoint_writesGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type checkpoint_writesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    checkpoint_id?: boolean
+    task_id?: boolean
+    idx?: boolean
+    channel?: boolean
+    type?: boolean
+    blob?: boolean
+  }, ExtArgs["result"]["checkpoint_writes"]>
+
+  export type checkpoint_writesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    checkpoint_id?: boolean
+    task_id?: boolean
+    idx?: boolean
+    channel?: boolean
+    type?: boolean
+    blob?: boolean
+  }, ExtArgs["result"]["checkpoint_writes"]>
+
+  export type checkpoint_writesSelectScalar = {
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    checkpoint_id?: boolean
+    task_id?: boolean
+    idx?: boolean
+    channel?: boolean
+    type?: boolean
+    blob?: boolean
+  }
+
+
+  export type $checkpoint_writesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "checkpoint_writes"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      thread_id: string
+      checkpoint_ns: string
+      checkpoint_id: string
+      task_id: string
+      idx: number
+      channel: string
+      type: string | null
+      blob: Buffer
+    }, ExtArgs["result"]["checkpoint_writes"]>
+    composites: {}
+  }
+
+  type checkpoint_writesGetPayload<S extends boolean | null | undefined | checkpoint_writesDefaultArgs> = $Result.GetResult<Prisma.$checkpoint_writesPayload, S>
+
+  type checkpoint_writesCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<checkpoint_writesFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: Checkpoint_writesCountAggregateInputType | true
+    }
+
+  export interface checkpoint_writesDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['checkpoint_writes'], meta: { name: 'checkpoint_writes' } }
+    /**
+     * Find zero or one Checkpoint_writes that matches the filter.
+     * @param {checkpoint_writesFindUniqueArgs} args - Arguments to find a Checkpoint_writes
+     * @example
+     * // Get one Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends checkpoint_writesFindUniqueArgs>(args: SelectSubset<T, checkpoint_writesFindUniqueArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Checkpoint_writes that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {checkpoint_writesFindUniqueOrThrowArgs} args - Arguments to find a Checkpoint_writes
+     * @example
+     * // Get one Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends checkpoint_writesFindUniqueOrThrowArgs>(args: SelectSubset<T, checkpoint_writesFindUniqueOrThrowArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Checkpoint_writes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_writesFindFirstArgs} args - Arguments to find a Checkpoint_writes
+     * @example
+     * // Get one Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends checkpoint_writesFindFirstArgs>(args?: SelectSubset<T, checkpoint_writesFindFirstArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Checkpoint_writes that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_writesFindFirstOrThrowArgs} args - Arguments to find a Checkpoint_writes
+     * @example
+     * // Get one Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends checkpoint_writesFindFirstOrThrowArgs>(args?: SelectSubset<T, checkpoint_writesFindFirstOrThrowArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Checkpoint_writes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_writesFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.findMany()
+     * 
+     * // Get first 10 Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.findMany({ take: 10 })
+     * 
+     * // Only select the `thread_id`
+     * const checkpoint_writesWithThread_idOnly = await prisma.checkpoint_writes.findMany({ select: { thread_id: true } })
+     * 
+     */
+    findMany<T extends checkpoint_writesFindManyArgs>(args?: SelectSubset<T, checkpoint_writesFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Checkpoint_writes.
+     * @param {checkpoint_writesCreateArgs} args - Arguments to create a Checkpoint_writes.
+     * @example
+     * // Create one Checkpoint_writes
+     * const Checkpoint_writes = await prisma.checkpoint_writes.create({
+     *   data: {
+     *     // ... data to create a Checkpoint_writes
+     *   }
+     * })
+     * 
+     */
+    create<T extends checkpoint_writesCreateArgs>(args: SelectSubset<T, checkpoint_writesCreateArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Checkpoint_writes.
+     * @param {checkpoint_writesCreateManyArgs} args - Arguments to create many Checkpoint_writes.
+     * @example
+     * // Create many Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends checkpoint_writesCreateManyArgs>(args?: SelectSubset<T, checkpoint_writesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Checkpoint_writes and returns the data saved in the database.
+     * @param {checkpoint_writesCreateManyAndReturnArgs} args - Arguments to create many Checkpoint_writes.
+     * @example
+     * // Create many Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Checkpoint_writes and only return the `thread_id`
+     * const checkpoint_writesWithThread_idOnly = await prisma.checkpoint_writes.createManyAndReturn({ 
+     *   select: { thread_id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends checkpoint_writesCreateManyAndReturnArgs>(args?: SelectSubset<T, checkpoint_writesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Checkpoint_writes.
+     * @param {checkpoint_writesDeleteArgs} args - Arguments to delete one Checkpoint_writes.
+     * @example
+     * // Delete one Checkpoint_writes
+     * const Checkpoint_writes = await prisma.checkpoint_writes.delete({
+     *   where: {
+     *     // ... filter to delete one Checkpoint_writes
+     *   }
+     * })
+     * 
+     */
+    delete<T extends checkpoint_writesDeleteArgs>(args: SelectSubset<T, checkpoint_writesDeleteArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Checkpoint_writes.
+     * @param {checkpoint_writesUpdateArgs} args - Arguments to update one Checkpoint_writes.
+     * @example
+     * // Update one Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends checkpoint_writesUpdateArgs>(args: SelectSubset<T, checkpoint_writesUpdateArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Checkpoint_writes.
+     * @param {checkpoint_writesDeleteManyArgs} args - Arguments to filter Checkpoint_writes to delete.
+     * @example
+     * // Delete a few Checkpoint_writes
+     * const { count } = await prisma.checkpoint_writes.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends checkpoint_writesDeleteManyArgs>(args?: SelectSubset<T, checkpoint_writesDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Checkpoint_writes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_writesUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends checkpoint_writesUpdateManyArgs>(args: SelectSubset<T, checkpoint_writesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Checkpoint_writes.
+     * @param {checkpoint_writesUpsertArgs} args - Arguments to update or create a Checkpoint_writes.
+     * @example
+     * // Update or create a Checkpoint_writes
+     * const checkpoint_writes = await prisma.checkpoint_writes.upsert({
+     *   create: {
+     *     // ... data to create a Checkpoint_writes
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Checkpoint_writes we want to update
+     *   }
+     * })
+     */
+    upsert<T extends checkpoint_writesUpsertArgs>(args: SelectSubset<T, checkpoint_writesUpsertArgs<ExtArgs>>): Prisma__checkpoint_writesClient<$Result.GetResult<Prisma.$checkpoint_writesPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Checkpoint_writes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_writesCountArgs} args - Arguments to filter Checkpoint_writes to count.
+     * @example
+     * // Count the number of Checkpoint_writes
+     * const count = await prisma.checkpoint_writes.count({
+     *   where: {
+     *     // ... the filter for the Checkpoint_writes we want to count
+     *   }
+     * })
+    **/
+    count<T extends checkpoint_writesCountArgs>(
+      args?: Subset<T, checkpoint_writesCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Checkpoint_writesCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Checkpoint_writes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Checkpoint_writesAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Checkpoint_writesAggregateArgs>(args: Subset<T, Checkpoint_writesAggregateArgs>): Prisma.PrismaPromise<GetCheckpoint_writesAggregateType<T>>
+
+    /**
+     * Group by Checkpoint_writes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpoint_writesGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends checkpoint_writesGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: checkpoint_writesGroupByArgs['orderBy'] }
+        : { orderBy?: checkpoint_writesGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, checkpoint_writesGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCheckpoint_writesGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the checkpoint_writes model
+   */
+  readonly fields: checkpoint_writesFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for checkpoint_writes.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__checkpoint_writesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the checkpoint_writes model
+   */ 
+  interface checkpoint_writesFieldRefs {
+    readonly thread_id: FieldRef<"checkpoint_writes", 'String'>
+    readonly checkpoint_ns: FieldRef<"checkpoint_writes", 'String'>
+    readonly checkpoint_id: FieldRef<"checkpoint_writes", 'String'>
+    readonly task_id: FieldRef<"checkpoint_writes", 'String'>
+    readonly idx: FieldRef<"checkpoint_writes", 'Int'>
+    readonly channel: FieldRef<"checkpoint_writes", 'String'>
+    readonly type: FieldRef<"checkpoint_writes", 'String'>
+    readonly blob: FieldRef<"checkpoint_writes", 'Bytes'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * checkpoint_writes findUnique
+   */
+  export type checkpoint_writesFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_writes to fetch.
+     */
+    where: checkpoint_writesWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_writes findUniqueOrThrow
+   */
+  export type checkpoint_writesFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_writes to fetch.
+     */
+    where: checkpoint_writesWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_writes findFirst
+   */
+  export type checkpoint_writesFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_writes to fetch.
+     */
+    where?: checkpoint_writesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_writes to fetch.
+     */
+    orderBy?: checkpoint_writesOrderByWithRelationInput | checkpoint_writesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoint_writes.
+     */
+    cursor?: checkpoint_writesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_writes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_writes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoint_writes.
+     */
+    distinct?: Checkpoint_writesScalarFieldEnum | Checkpoint_writesScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_writes findFirstOrThrow
+   */
+  export type checkpoint_writesFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_writes to fetch.
+     */
+    where?: checkpoint_writesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_writes to fetch.
+     */
+    orderBy?: checkpoint_writesOrderByWithRelationInput | checkpoint_writesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoint_writes.
+     */
+    cursor?: checkpoint_writesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_writes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_writes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoint_writes.
+     */
+    distinct?: Checkpoint_writesScalarFieldEnum | Checkpoint_writesScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_writes findMany
+   */
+  export type checkpoint_writesFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoint_writes to fetch.
+     */
+    where?: checkpoint_writesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoint_writes to fetch.
+     */
+    orderBy?: checkpoint_writesOrderByWithRelationInput | checkpoint_writesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing checkpoint_writes.
+     */
+    cursor?: checkpoint_writesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoint_writes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoint_writes.
+     */
+    skip?: number
+    distinct?: Checkpoint_writesScalarFieldEnum | Checkpoint_writesScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoint_writes create
+   */
+  export type checkpoint_writesCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * The data needed to create a checkpoint_writes.
+     */
+    data: XOR<checkpoint_writesCreateInput, checkpoint_writesUncheckedCreateInput>
+  }
+
+  /**
+   * checkpoint_writes createMany
+   */
+  export type checkpoint_writesCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many checkpoint_writes.
+     */
+    data: checkpoint_writesCreateManyInput | checkpoint_writesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoint_writes createManyAndReturn
+   */
+  export type checkpoint_writesCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many checkpoint_writes.
+     */
+    data: checkpoint_writesCreateManyInput | checkpoint_writesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoint_writes update
+   */
+  export type checkpoint_writesUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * The data needed to update a checkpoint_writes.
+     */
+    data: XOR<checkpoint_writesUpdateInput, checkpoint_writesUncheckedUpdateInput>
+    /**
+     * Choose, which checkpoint_writes to update.
+     */
+    where: checkpoint_writesWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_writes updateMany
+   */
+  export type checkpoint_writesUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update checkpoint_writes.
+     */
+    data: XOR<checkpoint_writesUpdateManyMutationInput, checkpoint_writesUncheckedUpdateManyInput>
+    /**
+     * Filter which checkpoint_writes to update
+     */
+    where?: checkpoint_writesWhereInput
+  }
+
+  /**
+   * checkpoint_writes upsert
+   */
+  export type checkpoint_writesUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * The filter to search for the checkpoint_writes to update in case it exists.
+     */
+    where: checkpoint_writesWhereUniqueInput
+    /**
+     * In case the checkpoint_writes found by the `where` argument doesn't exist, create a new checkpoint_writes with this data.
+     */
+    create: XOR<checkpoint_writesCreateInput, checkpoint_writesUncheckedCreateInput>
+    /**
+     * In case the checkpoint_writes was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<checkpoint_writesUpdateInput, checkpoint_writesUncheckedUpdateInput>
+  }
+
+  /**
+   * checkpoint_writes delete
+   */
+  export type checkpoint_writesDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+    /**
+     * Filter which checkpoint_writes to delete.
+     */
+    where: checkpoint_writesWhereUniqueInput
+  }
+
+  /**
+   * checkpoint_writes deleteMany
+   */
+  export type checkpoint_writesDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoint_writes to delete
+     */
+    where?: checkpoint_writesWhereInput
+  }
+
+  /**
+   * checkpoint_writes without action
+   */
+  export type checkpoint_writesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoint_writes
+     */
+    select?: checkpoint_writesSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model checkpoints
+   */
+
+  export type AggregateCheckpoints = {
+    _count: CheckpointsCountAggregateOutputType | null
+    _min: CheckpointsMinAggregateOutputType | null
+    _max: CheckpointsMaxAggregateOutputType | null
+  }
+
+  export type CheckpointsMinAggregateOutputType = {
+    thread_id: string | null
+    checkpoint_ns: string | null
+    checkpoint_id: string | null
+    parent_checkpoint_id: string | null
+    type: string | null
+  }
+
+  export type CheckpointsMaxAggregateOutputType = {
+    thread_id: string | null
+    checkpoint_ns: string | null
+    checkpoint_id: string | null
+    parent_checkpoint_id: string | null
+    type: string | null
+  }
+
+  export type CheckpointsCountAggregateOutputType = {
+    thread_id: number
+    checkpoint_ns: number
+    checkpoint_id: number
+    parent_checkpoint_id: number
+    type: number
+    checkpoint: number
+    metadata: number
+    _all: number
+  }
+
+
+  export type CheckpointsMinAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    checkpoint_id?: true
+    parent_checkpoint_id?: true
+    type?: true
+  }
+
+  export type CheckpointsMaxAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    checkpoint_id?: true
+    parent_checkpoint_id?: true
+    type?: true
+  }
+
+  export type CheckpointsCountAggregateInputType = {
+    thread_id?: true
+    checkpoint_ns?: true
+    checkpoint_id?: true
+    parent_checkpoint_id?: true
+    type?: true
+    checkpoint?: true
+    metadata?: true
+    _all?: true
+  }
+
+  export type CheckpointsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoints to aggregate.
+     */
+    where?: checkpointsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoints to fetch.
+     */
+    orderBy?: checkpointsOrderByWithRelationInput | checkpointsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: checkpointsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoints.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned checkpoints
+    **/
+    _count?: true | CheckpointsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CheckpointsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CheckpointsMaxAggregateInputType
+  }
+
+  export type GetCheckpointsAggregateType<T extends CheckpointsAggregateArgs> = {
+        [P in keyof T & keyof AggregateCheckpoints]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCheckpoints[P]>
+      : GetScalarType<T[P], AggregateCheckpoints[P]>
+  }
+
+
+
+
+  export type checkpointsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: checkpointsWhereInput
+    orderBy?: checkpointsOrderByWithAggregationInput | checkpointsOrderByWithAggregationInput[]
+    by: CheckpointsScalarFieldEnum[] | CheckpointsScalarFieldEnum
+    having?: checkpointsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CheckpointsCountAggregateInputType | true
+    _min?: CheckpointsMinAggregateInputType
+    _max?: CheckpointsMaxAggregateInputType
+  }
+
+  export type CheckpointsGroupByOutputType = {
+    thread_id: string
+    checkpoint_ns: string
+    checkpoint_id: string
+    parent_checkpoint_id: string | null
+    type: string | null
+    checkpoint: JsonValue
+    metadata: JsonValue
+    _count: CheckpointsCountAggregateOutputType | null
+    _min: CheckpointsMinAggregateOutputType | null
+    _max: CheckpointsMaxAggregateOutputType | null
+  }
+
+  type GetCheckpointsGroupByPayload<T extends checkpointsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CheckpointsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CheckpointsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CheckpointsGroupByOutputType[P]>
+            : GetScalarType<T[P], CheckpointsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type checkpointsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    checkpoint_id?: boolean
+    parent_checkpoint_id?: boolean
+    type?: boolean
+    checkpoint?: boolean
+    metadata?: boolean
+  }, ExtArgs["result"]["checkpoints"]>
+
+  export type checkpointsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    checkpoint_id?: boolean
+    parent_checkpoint_id?: boolean
+    type?: boolean
+    checkpoint?: boolean
+    metadata?: boolean
+  }, ExtArgs["result"]["checkpoints"]>
+
+  export type checkpointsSelectScalar = {
+    thread_id?: boolean
+    checkpoint_ns?: boolean
+    checkpoint_id?: boolean
+    parent_checkpoint_id?: boolean
+    type?: boolean
+    checkpoint?: boolean
+    metadata?: boolean
+  }
+
+
+  export type $checkpointsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "checkpoints"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      thread_id: string
+      checkpoint_ns: string
+      checkpoint_id: string
+      parent_checkpoint_id: string | null
+      type: string | null
+      checkpoint: Prisma.JsonValue
+      metadata: Prisma.JsonValue
+    }, ExtArgs["result"]["checkpoints"]>
+    composites: {}
+  }
+
+  type checkpointsGetPayload<S extends boolean | null | undefined | checkpointsDefaultArgs> = $Result.GetResult<Prisma.$checkpointsPayload, S>
+
+  type checkpointsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<checkpointsFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CheckpointsCountAggregateInputType | true
+    }
+
+  export interface checkpointsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['checkpoints'], meta: { name: 'checkpoints' } }
+    /**
+     * Find zero or one Checkpoints that matches the filter.
+     * @param {checkpointsFindUniqueArgs} args - Arguments to find a Checkpoints
+     * @example
+     * // Get one Checkpoints
+     * const checkpoints = await prisma.checkpoints.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends checkpointsFindUniqueArgs>(args: SelectSubset<T, checkpointsFindUniqueArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Checkpoints that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {checkpointsFindUniqueOrThrowArgs} args - Arguments to find a Checkpoints
+     * @example
+     * // Get one Checkpoints
+     * const checkpoints = await prisma.checkpoints.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends checkpointsFindUniqueOrThrowArgs>(args: SelectSubset<T, checkpointsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Checkpoints that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpointsFindFirstArgs} args - Arguments to find a Checkpoints
+     * @example
+     * // Get one Checkpoints
+     * const checkpoints = await prisma.checkpoints.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends checkpointsFindFirstArgs>(args?: SelectSubset<T, checkpointsFindFirstArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Checkpoints that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpointsFindFirstOrThrowArgs} args - Arguments to find a Checkpoints
+     * @example
+     * // Get one Checkpoints
+     * const checkpoints = await prisma.checkpoints.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends checkpointsFindFirstOrThrowArgs>(args?: SelectSubset<T, checkpointsFindFirstOrThrowArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Checkpoints that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpointsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Checkpoints
+     * const checkpoints = await prisma.checkpoints.findMany()
+     * 
+     * // Get first 10 Checkpoints
+     * const checkpoints = await prisma.checkpoints.findMany({ take: 10 })
+     * 
+     * // Only select the `thread_id`
+     * const checkpointsWithThread_idOnly = await prisma.checkpoints.findMany({ select: { thread_id: true } })
+     * 
+     */
+    findMany<T extends checkpointsFindManyArgs>(args?: SelectSubset<T, checkpointsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Checkpoints.
+     * @param {checkpointsCreateArgs} args - Arguments to create a Checkpoints.
+     * @example
+     * // Create one Checkpoints
+     * const Checkpoints = await prisma.checkpoints.create({
+     *   data: {
+     *     // ... data to create a Checkpoints
+     *   }
+     * })
+     * 
+     */
+    create<T extends checkpointsCreateArgs>(args: SelectSubset<T, checkpointsCreateArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Checkpoints.
+     * @param {checkpointsCreateManyArgs} args - Arguments to create many Checkpoints.
+     * @example
+     * // Create many Checkpoints
+     * const checkpoints = await prisma.checkpoints.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends checkpointsCreateManyArgs>(args?: SelectSubset<T, checkpointsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Checkpoints and returns the data saved in the database.
+     * @param {checkpointsCreateManyAndReturnArgs} args - Arguments to create many Checkpoints.
+     * @example
+     * // Create many Checkpoints
+     * const checkpoints = await prisma.checkpoints.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Checkpoints and only return the `thread_id`
+     * const checkpointsWithThread_idOnly = await prisma.checkpoints.createManyAndReturn({ 
+     *   select: { thread_id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends checkpointsCreateManyAndReturnArgs>(args?: SelectSubset<T, checkpointsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Checkpoints.
+     * @param {checkpointsDeleteArgs} args - Arguments to delete one Checkpoints.
+     * @example
+     * // Delete one Checkpoints
+     * const Checkpoints = await prisma.checkpoints.delete({
+     *   where: {
+     *     // ... filter to delete one Checkpoints
+     *   }
+     * })
+     * 
+     */
+    delete<T extends checkpointsDeleteArgs>(args: SelectSubset<T, checkpointsDeleteArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Checkpoints.
+     * @param {checkpointsUpdateArgs} args - Arguments to update one Checkpoints.
+     * @example
+     * // Update one Checkpoints
+     * const checkpoints = await prisma.checkpoints.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends checkpointsUpdateArgs>(args: SelectSubset<T, checkpointsUpdateArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Checkpoints.
+     * @param {checkpointsDeleteManyArgs} args - Arguments to filter Checkpoints to delete.
+     * @example
+     * // Delete a few Checkpoints
+     * const { count } = await prisma.checkpoints.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends checkpointsDeleteManyArgs>(args?: SelectSubset<T, checkpointsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Checkpoints.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpointsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Checkpoints
+     * const checkpoints = await prisma.checkpoints.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends checkpointsUpdateManyArgs>(args: SelectSubset<T, checkpointsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Checkpoints.
+     * @param {checkpointsUpsertArgs} args - Arguments to update or create a Checkpoints.
+     * @example
+     * // Update or create a Checkpoints
+     * const checkpoints = await prisma.checkpoints.upsert({
+     *   create: {
+     *     // ... data to create a Checkpoints
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Checkpoints we want to update
+     *   }
+     * })
+     */
+    upsert<T extends checkpointsUpsertArgs>(args: SelectSubset<T, checkpointsUpsertArgs<ExtArgs>>): Prisma__checkpointsClient<$Result.GetResult<Prisma.$checkpointsPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Checkpoints.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpointsCountArgs} args - Arguments to filter Checkpoints to count.
+     * @example
+     * // Count the number of Checkpoints
+     * const count = await prisma.checkpoints.count({
+     *   where: {
+     *     // ... the filter for the Checkpoints we want to count
+     *   }
+     * })
+    **/
+    count<T extends checkpointsCountArgs>(
+      args?: Subset<T, checkpointsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CheckpointsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Checkpoints.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CheckpointsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CheckpointsAggregateArgs>(args: Subset<T, CheckpointsAggregateArgs>): Prisma.PrismaPromise<GetCheckpointsAggregateType<T>>
+
+    /**
+     * Group by Checkpoints.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {checkpointsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends checkpointsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: checkpointsGroupByArgs['orderBy'] }
+        : { orderBy?: checkpointsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, checkpointsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCheckpointsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the checkpoints model
+   */
+  readonly fields: checkpointsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for checkpoints.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__checkpointsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the checkpoints model
+   */ 
+  interface checkpointsFieldRefs {
+    readonly thread_id: FieldRef<"checkpoints", 'String'>
+    readonly checkpoint_ns: FieldRef<"checkpoints", 'String'>
+    readonly checkpoint_id: FieldRef<"checkpoints", 'String'>
+    readonly parent_checkpoint_id: FieldRef<"checkpoints", 'String'>
+    readonly type: FieldRef<"checkpoints", 'String'>
+    readonly checkpoint: FieldRef<"checkpoints", 'Json'>
+    readonly metadata: FieldRef<"checkpoints", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * checkpoints findUnique
+   */
+  export type checkpointsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoints to fetch.
+     */
+    where: checkpointsWhereUniqueInput
+  }
+
+  /**
+   * checkpoints findUniqueOrThrow
+   */
+  export type checkpointsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoints to fetch.
+     */
+    where: checkpointsWhereUniqueInput
+  }
+
+  /**
+   * checkpoints findFirst
+   */
+  export type checkpointsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoints to fetch.
+     */
+    where?: checkpointsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoints to fetch.
+     */
+    orderBy?: checkpointsOrderByWithRelationInput | checkpointsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoints.
+     */
+    cursor?: checkpointsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoints.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoints.
+     */
+    distinct?: CheckpointsScalarFieldEnum | CheckpointsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoints findFirstOrThrow
+   */
+  export type checkpointsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoints to fetch.
+     */
+    where?: checkpointsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoints to fetch.
+     */
+    orderBy?: checkpointsOrderByWithRelationInput | checkpointsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for checkpoints.
+     */
+    cursor?: checkpointsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoints.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of checkpoints.
+     */
+    distinct?: CheckpointsScalarFieldEnum | CheckpointsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoints findMany
+   */
+  export type checkpointsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * Filter, which checkpoints to fetch.
+     */
+    where?: checkpointsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of checkpoints to fetch.
+     */
+    orderBy?: checkpointsOrderByWithRelationInput | checkpointsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing checkpoints.
+     */
+    cursor?: checkpointsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` checkpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` checkpoints.
+     */
+    skip?: number
+    distinct?: CheckpointsScalarFieldEnum | CheckpointsScalarFieldEnum[]
+  }
+
+  /**
+   * checkpoints create
+   */
+  export type checkpointsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * The data needed to create a checkpoints.
+     */
+    data: XOR<checkpointsCreateInput, checkpointsUncheckedCreateInput>
+  }
+
+  /**
+   * checkpoints createMany
+   */
+  export type checkpointsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many checkpoints.
+     */
+    data: checkpointsCreateManyInput | checkpointsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoints createManyAndReturn
+   */
+  export type checkpointsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many checkpoints.
+     */
+    data: checkpointsCreateManyInput | checkpointsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * checkpoints update
+   */
+  export type checkpointsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * The data needed to update a checkpoints.
+     */
+    data: XOR<checkpointsUpdateInput, checkpointsUncheckedUpdateInput>
+    /**
+     * Choose, which checkpoints to update.
+     */
+    where: checkpointsWhereUniqueInput
+  }
+
+  /**
+   * checkpoints updateMany
+   */
+  export type checkpointsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update checkpoints.
+     */
+    data: XOR<checkpointsUpdateManyMutationInput, checkpointsUncheckedUpdateManyInput>
+    /**
+     * Filter which checkpoints to update
+     */
+    where?: checkpointsWhereInput
+  }
+
+  /**
+   * checkpoints upsert
+   */
+  export type checkpointsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * The filter to search for the checkpoints to update in case it exists.
+     */
+    where: checkpointsWhereUniqueInput
+    /**
+     * In case the checkpoints found by the `where` argument doesn't exist, create a new checkpoints with this data.
+     */
+    create: XOR<checkpointsCreateInput, checkpointsUncheckedCreateInput>
+    /**
+     * In case the checkpoints was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<checkpointsUpdateInput, checkpointsUncheckedUpdateInput>
+  }
+
+  /**
+   * checkpoints delete
+   */
+  export type checkpointsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+    /**
+     * Filter which checkpoints to delete.
+     */
+    where: checkpointsWhereUniqueInput
+  }
+
+  /**
+   * checkpoints deleteMany
+   */
+  export type checkpointsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which checkpoints to delete
+     */
+    where?: checkpointsWhereInput
+  }
+
+  /**
+   * checkpoints without action
+   */
+  export type checkpointsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the checkpoints
+     */
+    select?: checkpointsSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -8320,7 +12284,9 @@ export namespace Prisma {
     name: 'name',
     userId: 'userId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    threadId: 'threadId',
+    latestCheckpointId: 'latestCheckpointId'
   };
 
   export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
@@ -8401,6 +12367,52 @@ export namespace Prisma {
   export type ProjectSandboxScalarFieldEnum = (typeof ProjectSandboxScalarFieldEnum)[keyof typeof ProjectSandboxScalarFieldEnum]
 
 
+  export const Checkpoint_blobsScalarFieldEnum: {
+    thread_id: 'thread_id',
+    checkpoint_ns: 'checkpoint_ns',
+    channel: 'channel',
+    version: 'version',
+    type: 'type',
+    blob: 'blob'
+  };
+
+  export type Checkpoint_blobsScalarFieldEnum = (typeof Checkpoint_blobsScalarFieldEnum)[keyof typeof Checkpoint_blobsScalarFieldEnum]
+
+
+  export const Checkpoint_migrationsScalarFieldEnum: {
+    v: 'v'
+  };
+
+  export type Checkpoint_migrationsScalarFieldEnum = (typeof Checkpoint_migrationsScalarFieldEnum)[keyof typeof Checkpoint_migrationsScalarFieldEnum]
+
+
+  export const Checkpoint_writesScalarFieldEnum: {
+    thread_id: 'thread_id',
+    checkpoint_ns: 'checkpoint_ns',
+    checkpoint_id: 'checkpoint_id',
+    task_id: 'task_id',
+    idx: 'idx',
+    channel: 'channel',
+    type: 'type',
+    blob: 'blob'
+  };
+
+  export type Checkpoint_writesScalarFieldEnum = (typeof Checkpoint_writesScalarFieldEnum)[keyof typeof Checkpoint_writesScalarFieldEnum]
+
+
+  export const CheckpointsScalarFieldEnum: {
+    thread_id: 'thread_id',
+    checkpoint_ns: 'checkpoint_ns',
+    checkpoint_id: 'checkpoint_id',
+    parent_checkpoint_id: 'parent_checkpoint_id',
+    type: 'type',
+    checkpoint: 'checkpoint',
+    metadata: 'metadata'
+  };
+
+  export type CheckpointsScalarFieldEnum = (typeof CheckpointsScalarFieldEnum)[keyof typeof CheckpointsScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -8417,12 +12429,27 @@ export namespace Prisma {
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
   };
 
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   export const JsonNullValueFilter: {
@@ -8432,14 +12459,6 @@ export namespace Prisma {
   };
 
   export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-  export const NullsOrder: {
-    first: 'first',
-    last: 'last'
-  };
-
-  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -8546,6 +12565,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Bytes'
+   */
+  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes[]'
+   */
+  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -8571,6 +12604,8 @@ export namespace Prisma {
     userId?: StringFilter<"Project"> | string
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
+    threadId?: StringNullableFilter<"Project"> | string | null
+    latestCheckpointId?: StringNullableFilter<"Project"> | string | null
     fileVersions?: FileVersionListRelationFilter
     user?: XOR<UserRelationFilter, UserWhereInput>
     ProjectChatMessages?: ProjectChatMessagesListRelationFilter
@@ -8585,6 +12620,8 @@ export namespace Prisma {
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    threadId?: SortOrderInput | SortOrder
+    latestCheckpointId?: SortOrderInput | SortOrder
     fileVersions?: FileVersionOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
     ProjectChatMessages?: ProjectChatMessagesOrderByRelationAggregateInput
@@ -8595,6 +12632,7 @@ export namespace Prisma {
 
   export type ProjectWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    threadId?: string
     AND?: ProjectWhereInput | ProjectWhereInput[]
     OR?: ProjectWhereInput[]
     NOT?: ProjectWhereInput | ProjectWhereInput[]
@@ -8602,13 +12640,14 @@ export namespace Prisma {
     userId?: StringFilter<"Project"> | string
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
+    latestCheckpointId?: StringNullableFilter<"Project"> | string | null
     fileVersions?: FileVersionListRelationFilter
     user?: XOR<UserRelationFilter, UserWhereInput>
     ProjectChatMessages?: ProjectChatMessagesListRelationFilter
     ProjectDB?: XOR<ProjectDBNullableRelationFilter, ProjectDBWhereInput> | null
     ProjectS3Service?: XOR<ProjectS3ServiceNullableRelationFilter, ProjectS3ServiceWhereInput> | null
     ProjectSandbox?: XOR<ProjectSandboxNullableRelationFilter, ProjectSandboxWhereInput> | null
-  }, "id">
+  }, "id" | "threadId">
 
   export type ProjectOrderByWithAggregationInput = {
     id?: SortOrder
@@ -8616,6 +12655,8 @@ export namespace Prisma {
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    threadId?: SortOrderInput | SortOrder
+    latestCheckpointId?: SortOrderInput | SortOrder
     _count?: ProjectCountOrderByAggregateInput
     _max?: ProjectMaxOrderByAggregateInput
     _min?: ProjectMinOrderByAggregateInput
@@ -8630,6 +12671,8 @@ export namespace Prisma {
     userId?: StringWithAggregatesFilter<"Project"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
+    threadId?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    latestCheckpointId?: StringNullableWithAggregatesFilter<"Project"> | string | null
   }
 
   export type UserWhereInput = {
@@ -9011,11 +13054,238 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ProjectSandbox"> | Date | string
   }
 
+  export type checkpoint_blobsWhereInput = {
+    AND?: checkpoint_blobsWhereInput | checkpoint_blobsWhereInput[]
+    OR?: checkpoint_blobsWhereInput[]
+    NOT?: checkpoint_blobsWhereInput | checkpoint_blobsWhereInput[]
+    thread_id?: StringFilter<"checkpoint_blobs"> | string
+    checkpoint_ns?: StringFilter<"checkpoint_blobs"> | string
+    channel?: StringFilter<"checkpoint_blobs"> | string
+    version?: StringFilter<"checkpoint_blobs"> | string
+    type?: StringFilter<"checkpoint_blobs"> | string
+    blob?: BytesNullableFilter<"checkpoint_blobs"> | Buffer | null
+  }
+
+  export type checkpoint_blobsOrderByWithRelationInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    channel?: SortOrder
+    version?: SortOrder
+    type?: SortOrder
+    blob?: SortOrderInput | SortOrder
+  }
+
+  export type checkpoint_blobsWhereUniqueInput = Prisma.AtLeast<{
+    thread_id_checkpoint_ns_channel_version?: checkpoint_blobsThread_idCheckpoint_nsChannelVersionCompoundUniqueInput
+    AND?: checkpoint_blobsWhereInput | checkpoint_blobsWhereInput[]
+    OR?: checkpoint_blobsWhereInput[]
+    NOT?: checkpoint_blobsWhereInput | checkpoint_blobsWhereInput[]
+    thread_id?: StringFilter<"checkpoint_blobs"> | string
+    checkpoint_ns?: StringFilter<"checkpoint_blobs"> | string
+    channel?: StringFilter<"checkpoint_blobs"> | string
+    version?: StringFilter<"checkpoint_blobs"> | string
+    type?: StringFilter<"checkpoint_blobs"> | string
+    blob?: BytesNullableFilter<"checkpoint_blobs"> | Buffer | null
+  }, "thread_id_checkpoint_ns_channel_version">
+
+  export type checkpoint_blobsOrderByWithAggregationInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    channel?: SortOrder
+    version?: SortOrder
+    type?: SortOrder
+    blob?: SortOrderInput | SortOrder
+    _count?: checkpoint_blobsCountOrderByAggregateInput
+    _max?: checkpoint_blobsMaxOrderByAggregateInput
+    _min?: checkpoint_blobsMinOrderByAggregateInput
+  }
+
+  export type checkpoint_blobsScalarWhereWithAggregatesInput = {
+    AND?: checkpoint_blobsScalarWhereWithAggregatesInput | checkpoint_blobsScalarWhereWithAggregatesInput[]
+    OR?: checkpoint_blobsScalarWhereWithAggregatesInput[]
+    NOT?: checkpoint_blobsScalarWhereWithAggregatesInput | checkpoint_blobsScalarWhereWithAggregatesInput[]
+    thread_id?: StringWithAggregatesFilter<"checkpoint_blobs"> | string
+    checkpoint_ns?: StringWithAggregatesFilter<"checkpoint_blobs"> | string
+    channel?: StringWithAggregatesFilter<"checkpoint_blobs"> | string
+    version?: StringWithAggregatesFilter<"checkpoint_blobs"> | string
+    type?: StringWithAggregatesFilter<"checkpoint_blobs"> | string
+    blob?: BytesNullableWithAggregatesFilter<"checkpoint_blobs"> | Buffer | null
+  }
+
+  export type checkpoint_migrationsWhereInput = {
+    AND?: checkpoint_migrationsWhereInput | checkpoint_migrationsWhereInput[]
+    OR?: checkpoint_migrationsWhereInput[]
+    NOT?: checkpoint_migrationsWhereInput | checkpoint_migrationsWhereInput[]
+    v?: IntFilter<"checkpoint_migrations"> | number
+  }
+
+  export type checkpoint_migrationsOrderByWithRelationInput = {
+    v?: SortOrder
+  }
+
+  export type checkpoint_migrationsWhereUniqueInput = Prisma.AtLeast<{
+    v?: number
+    AND?: checkpoint_migrationsWhereInput | checkpoint_migrationsWhereInput[]
+    OR?: checkpoint_migrationsWhereInput[]
+    NOT?: checkpoint_migrationsWhereInput | checkpoint_migrationsWhereInput[]
+  }, "v">
+
+  export type checkpoint_migrationsOrderByWithAggregationInput = {
+    v?: SortOrder
+    _count?: checkpoint_migrationsCountOrderByAggregateInput
+    _avg?: checkpoint_migrationsAvgOrderByAggregateInput
+    _max?: checkpoint_migrationsMaxOrderByAggregateInput
+    _min?: checkpoint_migrationsMinOrderByAggregateInput
+    _sum?: checkpoint_migrationsSumOrderByAggregateInput
+  }
+
+  export type checkpoint_migrationsScalarWhereWithAggregatesInput = {
+    AND?: checkpoint_migrationsScalarWhereWithAggregatesInput | checkpoint_migrationsScalarWhereWithAggregatesInput[]
+    OR?: checkpoint_migrationsScalarWhereWithAggregatesInput[]
+    NOT?: checkpoint_migrationsScalarWhereWithAggregatesInput | checkpoint_migrationsScalarWhereWithAggregatesInput[]
+    v?: IntWithAggregatesFilter<"checkpoint_migrations"> | number
+  }
+
+  export type checkpoint_writesWhereInput = {
+    AND?: checkpoint_writesWhereInput | checkpoint_writesWhereInput[]
+    OR?: checkpoint_writesWhereInput[]
+    NOT?: checkpoint_writesWhereInput | checkpoint_writesWhereInput[]
+    thread_id?: StringFilter<"checkpoint_writes"> | string
+    checkpoint_ns?: StringFilter<"checkpoint_writes"> | string
+    checkpoint_id?: StringFilter<"checkpoint_writes"> | string
+    task_id?: StringFilter<"checkpoint_writes"> | string
+    idx?: IntFilter<"checkpoint_writes"> | number
+    channel?: StringFilter<"checkpoint_writes"> | string
+    type?: StringNullableFilter<"checkpoint_writes"> | string | null
+    blob?: BytesFilter<"checkpoint_writes"> | Buffer
+  }
+
+  export type checkpoint_writesOrderByWithRelationInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    task_id?: SortOrder
+    idx?: SortOrder
+    channel?: SortOrder
+    type?: SortOrderInput | SortOrder
+    blob?: SortOrder
+  }
+
+  export type checkpoint_writesWhereUniqueInput = Prisma.AtLeast<{
+    thread_id_checkpoint_ns_checkpoint_id_task_id_idx?: checkpoint_writesThread_idCheckpoint_nsCheckpoint_idTask_idIdxCompoundUniqueInput
+    AND?: checkpoint_writesWhereInput | checkpoint_writesWhereInput[]
+    OR?: checkpoint_writesWhereInput[]
+    NOT?: checkpoint_writesWhereInput | checkpoint_writesWhereInput[]
+    thread_id?: StringFilter<"checkpoint_writes"> | string
+    checkpoint_ns?: StringFilter<"checkpoint_writes"> | string
+    checkpoint_id?: StringFilter<"checkpoint_writes"> | string
+    task_id?: StringFilter<"checkpoint_writes"> | string
+    idx?: IntFilter<"checkpoint_writes"> | number
+    channel?: StringFilter<"checkpoint_writes"> | string
+    type?: StringNullableFilter<"checkpoint_writes"> | string | null
+    blob?: BytesFilter<"checkpoint_writes"> | Buffer
+  }, "thread_id_checkpoint_ns_checkpoint_id_task_id_idx">
+
+  export type checkpoint_writesOrderByWithAggregationInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    task_id?: SortOrder
+    idx?: SortOrder
+    channel?: SortOrder
+    type?: SortOrderInput | SortOrder
+    blob?: SortOrder
+    _count?: checkpoint_writesCountOrderByAggregateInput
+    _avg?: checkpoint_writesAvgOrderByAggregateInput
+    _max?: checkpoint_writesMaxOrderByAggregateInput
+    _min?: checkpoint_writesMinOrderByAggregateInput
+    _sum?: checkpoint_writesSumOrderByAggregateInput
+  }
+
+  export type checkpoint_writesScalarWhereWithAggregatesInput = {
+    AND?: checkpoint_writesScalarWhereWithAggregatesInput | checkpoint_writesScalarWhereWithAggregatesInput[]
+    OR?: checkpoint_writesScalarWhereWithAggregatesInput[]
+    NOT?: checkpoint_writesScalarWhereWithAggregatesInput | checkpoint_writesScalarWhereWithAggregatesInput[]
+    thread_id?: StringWithAggregatesFilter<"checkpoint_writes"> | string
+    checkpoint_ns?: StringWithAggregatesFilter<"checkpoint_writes"> | string
+    checkpoint_id?: StringWithAggregatesFilter<"checkpoint_writes"> | string
+    task_id?: StringWithAggregatesFilter<"checkpoint_writes"> | string
+    idx?: IntWithAggregatesFilter<"checkpoint_writes"> | number
+    channel?: StringWithAggregatesFilter<"checkpoint_writes"> | string
+    type?: StringNullableWithAggregatesFilter<"checkpoint_writes"> | string | null
+    blob?: BytesWithAggregatesFilter<"checkpoint_writes"> | Buffer
+  }
+
+  export type checkpointsWhereInput = {
+    AND?: checkpointsWhereInput | checkpointsWhereInput[]
+    OR?: checkpointsWhereInput[]
+    NOT?: checkpointsWhereInput | checkpointsWhereInput[]
+    thread_id?: StringFilter<"checkpoints"> | string
+    checkpoint_ns?: StringFilter<"checkpoints"> | string
+    checkpoint_id?: StringFilter<"checkpoints"> | string
+    parent_checkpoint_id?: StringNullableFilter<"checkpoints"> | string | null
+    type?: StringNullableFilter<"checkpoints"> | string | null
+    checkpoint?: JsonFilter<"checkpoints">
+    metadata?: JsonFilter<"checkpoints">
+  }
+
+  export type checkpointsOrderByWithRelationInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    parent_checkpoint_id?: SortOrderInput | SortOrder
+    type?: SortOrderInput | SortOrder
+    checkpoint?: SortOrder
+    metadata?: SortOrder
+  }
+
+  export type checkpointsWhereUniqueInput = Prisma.AtLeast<{
+    thread_id_checkpoint_ns_checkpoint_id?: checkpointsThread_idCheckpoint_nsCheckpoint_idCompoundUniqueInput
+    AND?: checkpointsWhereInput | checkpointsWhereInput[]
+    OR?: checkpointsWhereInput[]
+    NOT?: checkpointsWhereInput | checkpointsWhereInput[]
+    thread_id?: StringFilter<"checkpoints"> | string
+    checkpoint_ns?: StringFilter<"checkpoints"> | string
+    checkpoint_id?: StringFilter<"checkpoints"> | string
+    parent_checkpoint_id?: StringNullableFilter<"checkpoints"> | string | null
+    type?: StringNullableFilter<"checkpoints"> | string | null
+    checkpoint?: JsonFilter<"checkpoints">
+    metadata?: JsonFilter<"checkpoints">
+  }, "thread_id_checkpoint_ns_checkpoint_id">
+
+  export type checkpointsOrderByWithAggregationInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    parent_checkpoint_id?: SortOrderInput | SortOrder
+    type?: SortOrderInput | SortOrder
+    checkpoint?: SortOrder
+    metadata?: SortOrder
+    _count?: checkpointsCountOrderByAggregateInput
+    _max?: checkpointsMaxOrderByAggregateInput
+    _min?: checkpointsMinOrderByAggregateInput
+  }
+
+  export type checkpointsScalarWhereWithAggregatesInput = {
+    AND?: checkpointsScalarWhereWithAggregatesInput | checkpointsScalarWhereWithAggregatesInput[]
+    OR?: checkpointsScalarWhereWithAggregatesInput[]
+    NOT?: checkpointsScalarWhereWithAggregatesInput | checkpointsScalarWhereWithAggregatesInput[]
+    thread_id?: StringWithAggregatesFilter<"checkpoints"> | string
+    checkpoint_ns?: StringWithAggregatesFilter<"checkpoints"> | string
+    checkpoint_id?: StringWithAggregatesFilter<"checkpoints"> | string
+    parent_checkpoint_id?: StringNullableWithAggregatesFilter<"checkpoints"> | string | null
+    type?: StringNullableWithAggregatesFilter<"checkpoints"> | string | null
+    checkpoint?: JsonWithAggregatesFilter<"checkpoints">
+    metadata?: JsonWithAggregatesFilter<"checkpoints">
+  }
+
   export type ProjectCreateInput = {
     id?: string
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionCreateNestedManyWithoutProjectInput
     user: UserCreateNestedOneWithoutProjectsInput
     ProjectChatMessages?: ProjectChatMessagesCreateNestedManyWithoutProjectInput
@@ -9030,6 +13300,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionUncheckedCreateNestedManyWithoutProjectInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBUncheckedCreateNestedOneWithoutProjectInput
@@ -9042,6 +13314,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUpdateManyWithoutProjectNestedInput
     user?: UserUpdateOneRequiredWithoutProjectsNestedInput
     ProjectChatMessages?: ProjectChatMessagesUpdateManyWithoutProjectNestedInput
@@ -9056,6 +13330,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUncheckedUpdateManyWithoutProjectNestedInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUncheckedUpdateOneWithoutProjectNestedInput
@@ -9069,6 +13345,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
   }
 
   export type ProjectUpdateManyMutationInput = {
@@ -9076,6 +13354,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProjectUncheckedUpdateManyInput = {
@@ -9084,6 +13364,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type UserCreateInput = {
@@ -9484,6 +13766,244 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type checkpoint_blobsCreateInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    channel: string
+    version: string
+    type: string
+    blob?: Buffer | null
+  }
+
+  export type checkpoint_blobsUncheckedCreateInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    channel: string
+    version: string
+    type: string
+    blob?: Buffer | null
+  }
+
+  export type checkpoint_blobsUpdateInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    blob?: NullableBytesFieldUpdateOperationsInput | Buffer | null
+  }
+
+  export type checkpoint_blobsUncheckedUpdateInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    blob?: NullableBytesFieldUpdateOperationsInput | Buffer | null
+  }
+
+  export type checkpoint_blobsCreateManyInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    channel: string
+    version: string
+    type: string
+    blob?: Buffer | null
+  }
+
+  export type checkpoint_blobsUpdateManyMutationInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    blob?: NullableBytesFieldUpdateOperationsInput | Buffer | null
+  }
+
+  export type checkpoint_blobsUncheckedUpdateManyInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    blob?: NullableBytesFieldUpdateOperationsInput | Buffer | null
+  }
+
+  export type checkpoint_migrationsCreateInput = {
+    v: number
+  }
+
+  export type checkpoint_migrationsUncheckedCreateInput = {
+    v: number
+  }
+
+  export type checkpoint_migrationsUpdateInput = {
+    v?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type checkpoint_migrationsUncheckedUpdateInput = {
+    v?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type checkpoint_migrationsCreateManyInput = {
+    v: number
+  }
+
+  export type checkpoint_migrationsUpdateManyMutationInput = {
+    v?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type checkpoint_migrationsUncheckedUpdateManyInput = {
+    v?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type checkpoint_writesCreateInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    checkpoint_id: string
+    task_id: string
+    idx: number
+    channel: string
+    type?: string | null
+    blob: Buffer
+  }
+
+  export type checkpoint_writesUncheckedCreateInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    checkpoint_id: string
+    task_id: string
+    idx: number
+    channel: string
+    type?: string | null
+    blob: Buffer
+  }
+
+  export type checkpoint_writesUpdateInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    task_id?: StringFieldUpdateOperationsInput | string
+    idx?: IntFieldUpdateOperationsInput | number
+    channel?: StringFieldUpdateOperationsInput | string
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    blob?: BytesFieldUpdateOperationsInput | Buffer
+  }
+
+  export type checkpoint_writesUncheckedUpdateInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    task_id?: StringFieldUpdateOperationsInput | string
+    idx?: IntFieldUpdateOperationsInput | number
+    channel?: StringFieldUpdateOperationsInput | string
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    blob?: BytesFieldUpdateOperationsInput | Buffer
+  }
+
+  export type checkpoint_writesCreateManyInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    checkpoint_id: string
+    task_id: string
+    idx: number
+    channel: string
+    type?: string | null
+    blob: Buffer
+  }
+
+  export type checkpoint_writesUpdateManyMutationInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    task_id?: StringFieldUpdateOperationsInput | string
+    idx?: IntFieldUpdateOperationsInput | number
+    channel?: StringFieldUpdateOperationsInput | string
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    blob?: BytesFieldUpdateOperationsInput | Buffer
+  }
+
+  export type checkpoint_writesUncheckedUpdateManyInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    task_id?: StringFieldUpdateOperationsInput | string
+    idx?: IntFieldUpdateOperationsInput | number
+    channel?: StringFieldUpdateOperationsInput | string
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    blob?: BytesFieldUpdateOperationsInput | Buffer
+  }
+
+  export type checkpointsCreateInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    checkpoint_id: string
+    parent_checkpoint_id?: string | null
+    type?: string | null
+    checkpoint: JsonNullValueInput | InputJsonValue
+    metadata?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type checkpointsUncheckedCreateInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    checkpoint_id: string
+    parent_checkpoint_id?: string | null
+    type?: string | null
+    checkpoint: JsonNullValueInput | InputJsonValue
+    metadata?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type checkpointsUpdateInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    parent_checkpoint_id?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoint?: JsonNullValueInput | InputJsonValue
+    metadata?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type checkpointsUncheckedUpdateInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    parent_checkpoint_id?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoint?: JsonNullValueInput | InputJsonValue
+    metadata?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type checkpointsCreateManyInput = {
+    thread_id: string
+    checkpoint_ns?: string
+    checkpoint_id: string
+    parent_checkpoint_id?: string | null
+    type?: string | null
+    checkpoint: JsonNullValueInput | InputJsonValue
+    metadata?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type checkpointsUpdateManyMutationInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    parent_checkpoint_id?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoint?: JsonNullValueInput | InputJsonValue
+    metadata?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type checkpointsUncheckedUpdateManyInput = {
+    thread_id?: StringFieldUpdateOperationsInput | string
+    checkpoint_ns?: StringFieldUpdateOperationsInput | string
+    checkpoint_id?: StringFieldUpdateOperationsInput | string
+    parent_checkpoint_id?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    checkpoint?: JsonNullValueInput | InputJsonValue
+    metadata?: JsonNullValueInput | InputJsonValue
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -9508,6 +14028,21 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type FileVersionListRelationFilter = {
@@ -9542,6 +14077,11 @@ export namespace Prisma {
     isNot?: ProjectSandboxWhereInput | null
   }
 
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type FileVersionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -9556,6 +14096,8 @@ export namespace Prisma {
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    threadId?: SortOrder
+    latestCheckpointId?: SortOrder
   }
 
   export type ProjectMaxOrderByAggregateInput = {
@@ -9564,6 +14106,8 @@ export namespace Prisma {
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    threadId?: SortOrder
+    latestCheckpointId?: SortOrder
   }
 
   export type ProjectMinOrderByAggregateInput = {
@@ -9572,6 +14116,8 @@ export namespace Prisma {
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    threadId?: SortOrder
+    latestCheckpointId?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -9604,6 +14150,24 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type ProjectListRelationFilter = {
@@ -9667,11 +14231,6 @@ export namespace Prisma {
   export type ProjectRelationFilter = {
     is?: ProjectWhereInput
     isNot?: ProjectWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type FileVersionCountOrderByAggregateInput = {
@@ -9976,6 +14535,222 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type BytesNullableFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel> | null
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Buffer | null
+  }
+
+  export type checkpoint_blobsThread_idCheckpoint_nsChannelVersionCompoundUniqueInput = {
+    thread_id: string
+    checkpoint_ns: string
+    channel: string
+    version: string
+  }
+
+  export type checkpoint_blobsCountOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    channel?: SortOrder
+    version?: SortOrder
+    type?: SortOrder
+    blob?: SortOrder
+  }
+
+  export type checkpoint_blobsMaxOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    channel?: SortOrder
+    version?: SortOrder
+    type?: SortOrder
+    blob?: SortOrder
+  }
+
+  export type checkpoint_blobsMinOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    channel?: SortOrder
+    version?: SortOrder
+    type?: SortOrder
+    blob?: SortOrder
+  }
+
+  export type BytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel> | null
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Buffer | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
+  }
+
+  export type checkpoint_migrationsCountOrderByAggregateInput = {
+    v?: SortOrder
+  }
+
+  export type checkpoint_migrationsAvgOrderByAggregateInput = {
+    v?: SortOrder
+  }
+
+  export type checkpoint_migrationsMaxOrderByAggregateInput = {
+    v?: SortOrder
+  }
+
+  export type checkpoint_migrationsMinOrderByAggregateInput = {
+    v?: SortOrder
+  }
+
+  export type checkpoint_migrationsSumOrderByAggregateInput = {
+    v?: SortOrder
+  }
+
+  export type BytesFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel>
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Buffer
+  }
+
+  export type checkpoint_writesThread_idCheckpoint_nsCheckpoint_idTask_idIdxCompoundUniqueInput = {
+    thread_id: string
+    checkpoint_ns: string
+    checkpoint_id: string
+    task_id: string
+    idx: number
+  }
+
+  export type checkpoint_writesCountOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    task_id?: SortOrder
+    idx?: SortOrder
+    channel?: SortOrder
+    type?: SortOrder
+    blob?: SortOrder
+  }
+
+  export type checkpoint_writesAvgOrderByAggregateInput = {
+    idx?: SortOrder
+  }
+
+  export type checkpoint_writesMaxOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    task_id?: SortOrder
+    idx?: SortOrder
+    channel?: SortOrder
+    type?: SortOrder
+    blob?: SortOrder
+  }
+
+  export type checkpoint_writesMinOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    task_id?: SortOrder
+    idx?: SortOrder
+    channel?: SortOrder
+    type?: SortOrder
+    blob?: SortOrder
+  }
+
+  export type checkpoint_writesSumOrderByAggregateInput = {
+    idx?: SortOrder
+  }
+
+  export type BytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel>
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Buffer
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
+  }
+  export type JsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type checkpointsThread_idCheckpoint_nsCheckpoint_idCompoundUniqueInput = {
+    thread_id: string
+    checkpoint_ns: string
+    checkpoint_id: string
+  }
+
+  export type checkpointsCountOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    parent_checkpoint_id?: SortOrder
+    type?: SortOrder
+    checkpoint?: SortOrder
+    metadata?: SortOrder
+  }
+
+  export type checkpointsMaxOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    parent_checkpoint_id?: SortOrder
+    type?: SortOrder
+  }
+
+  export type checkpointsMinOrderByAggregateInput = {
+    thread_id?: SortOrder
+    checkpoint_ns?: SortOrder
+    checkpoint_id?: SortOrder
+    parent_checkpoint_id?: SortOrder
+    type?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
   export type FileVersionCreateNestedManyWithoutProjectInput = {
     create?: XOR<FileVersionCreateWithoutProjectInput, FileVersionUncheckedCreateWithoutProjectInput> | FileVersionCreateWithoutProjectInput[] | FileVersionUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: FileVersionCreateOrConnectWithoutProjectInput | FileVersionCreateOrConnectWithoutProjectInput[]
@@ -10052,6 +14827,10 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type FileVersionUpdateManyWithoutProjectNestedInput = {
@@ -10318,6 +15097,14 @@ export namespace Prisma {
     update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutProjectSandboxInput, ProjectUpdateWithoutProjectSandboxInput>, ProjectUncheckedUpdateWithoutProjectSandboxInput>
   }
 
+  export type NullableBytesFieldUpdateOperationsInput = {
+    set?: Buffer | null
+  }
+
+  export type BytesFieldUpdateOperationsInput = {
+    set?: Buffer
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -10341,6 +15128,20 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -10385,6 +15186,34 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -10410,17 +15239,6 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
   export type NestedJsonNullableFilter<$PrismaModel = never> = 
     | PatchUndefined<
@@ -10532,6 +15350,62 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBytesNullableFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel> | null
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Buffer | null
+  }
+
+  export type NestedBytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel> | null
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Buffer | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBytesFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel>
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Buffer
+  }
+
+  export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Buffer | BytesFieldRefInput<$PrismaModel>
+    in?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Buffer[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Buffer
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type FileVersionCreateWithoutProjectInput = {
@@ -10854,6 +15728,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionCreateNestedManyWithoutProjectInput
     ProjectChatMessages?: ProjectChatMessagesCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBCreateNestedOneWithoutProjectInput
@@ -10866,6 +15742,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionUncheckedCreateNestedManyWithoutProjectInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBUncheckedCreateNestedOneWithoutProjectInput
@@ -10908,6 +15786,8 @@ export namespace Prisma {
     userId?: StringFilter<"Project"> | string
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
+    threadId?: StringNullableFilter<"Project"> | string | null
+    latestCheckpointId?: StringNullableFilter<"Project"> | string | null
   }
 
   export type ProjectCreateWithoutFileVersionsInput = {
@@ -10915,6 +15795,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     user: UserCreateNestedOneWithoutProjectsInput
     ProjectChatMessages?: ProjectChatMessagesCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBCreateNestedOneWithoutProjectInput
@@ -10928,6 +15810,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     ProjectChatMessages?: ProjectChatMessagesUncheckedCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBUncheckedCreateNestedOneWithoutProjectInput
     ProjectS3Service?: ProjectS3ServiceUncheckedCreateNestedOneWithoutProjectInput
@@ -10955,6 +15839,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     user?: UserUpdateOneRequiredWithoutProjectsNestedInput
     ProjectChatMessages?: ProjectChatMessagesUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUpdateOneWithoutProjectNestedInput
@@ -10968,6 +15854,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     ProjectChatMessages?: ProjectChatMessagesUncheckedUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUncheckedUpdateOneWithoutProjectNestedInput
     ProjectS3Service?: ProjectS3ServiceUncheckedUpdateOneWithoutProjectNestedInput
@@ -10979,6 +15867,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionCreateNestedManyWithoutProjectInput
     user: UserCreateNestedOneWithoutProjectsInput
     ProjectDB?: ProjectDBCreateNestedOneWithoutProjectInput
@@ -10992,6 +15882,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionUncheckedCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBUncheckedCreateNestedOneWithoutProjectInput
     ProjectS3Service?: ProjectS3ServiceUncheckedCreateNestedOneWithoutProjectInput
@@ -11019,6 +15911,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUpdateManyWithoutProjectNestedInput
     user?: UserUpdateOneRequiredWithoutProjectsNestedInput
     ProjectDB?: ProjectDBUpdateOneWithoutProjectNestedInput
@@ -11032,6 +15926,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUncheckedUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUncheckedUpdateOneWithoutProjectNestedInput
     ProjectS3Service?: ProjectS3ServiceUncheckedUpdateOneWithoutProjectNestedInput
@@ -11043,6 +15939,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionCreateNestedManyWithoutProjectInput
     user: UserCreateNestedOneWithoutProjectsInput
     ProjectChatMessages?: ProjectChatMessagesCreateNestedManyWithoutProjectInput
@@ -11056,6 +15954,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionUncheckedCreateNestedManyWithoutProjectInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedCreateNestedManyWithoutProjectInput
     ProjectS3Service?: ProjectS3ServiceUncheckedCreateNestedOneWithoutProjectInput
@@ -11083,6 +15983,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUpdateManyWithoutProjectNestedInput
     user?: UserUpdateOneRequiredWithoutProjectsNestedInput
     ProjectChatMessages?: ProjectChatMessagesUpdateManyWithoutProjectNestedInput
@@ -11096,6 +15998,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUncheckedUpdateManyWithoutProjectNestedInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedUpdateManyWithoutProjectNestedInput
     ProjectS3Service?: ProjectS3ServiceUncheckedUpdateOneWithoutProjectNestedInput
@@ -11107,6 +16011,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionCreateNestedManyWithoutProjectInput
     user: UserCreateNestedOneWithoutProjectsInput
     ProjectChatMessages?: ProjectChatMessagesCreateNestedManyWithoutProjectInput
@@ -11120,6 +16026,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionUncheckedCreateNestedManyWithoutProjectInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBUncheckedCreateNestedOneWithoutProjectInput
@@ -11147,6 +16055,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUpdateManyWithoutProjectNestedInput
     user?: UserUpdateOneRequiredWithoutProjectsNestedInput
     ProjectChatMessages?: ProjectChatMessagesUpdateManyWithoutProjectNestedInput
@@ -11160,6 +16070,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUncheckedUpdateManyWithoutProjectNestedInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUncheckedUpdateOneWithoutProjectNestedInput
@@ -11171,6 +16083,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionCreateNestedManyWithoutProjectInput
     user: UserCreateNestedOneWithoutProjectsInput
     ProjectChatMessages?: ProjectChatMessagesCreateNestedManyWithoutProjectInput
@@ -11184,6 +16098,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
     fileVersions?: FileVersionUncheckedCreateNestedManyWithoutProjectInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedCreateNestedManyWithoutProjectInput
     ProjectDB?: ProjectDBUncheckedCreateNestedOneWithoutProjectInput
@@ -11211,6 +16127,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUpdateManyWithoutProjectNestedInput
     user?: UserUpdateOneRequiredWithoutProjectsNestedInput
     ProjectChatMessages?: ProjectChatMessagesUpdateManyWithoutProjectNestedInput
@@ -11224,6 +16142,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUncheckedUpdateManyWithoutProjectNestedInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUncheckedUpdateOneWithoutProjectNestedInput
@@ -11303,6 +16223,8 @@ export namespace Prisma {
     name: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    threadId?: string | null
+    latestCheckpointId?: string | null
   }
 
   export type ProjectUpdateWithoutUserInput = {
@@ -11310,6 +16232,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUpdateManyWithoutProjectNestedInput
     ProjectChatMessages?: ProjectChatMessagesUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUpdateOneWithoutProjectNestedInput
@@ -11322,6 +16246,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
     fileVersions?: FileVersionUncheckedUpdateManyWithoutProjectNestedInput
     ProjectChatMessages?: ProjectChatMessagesUncheckedUpdateManyWithoutProjectNestedInput
     ProjectDB?: ProjectDBUncheckedUpdateOneWithoutProjectNestedInput
@@ -11334,6 +16260,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    threadId?: NullableStringFieldUpdateOperationsInput | string | null
+    latestCheckpointId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 
@@ -11377,6 +16305,22 @@ export namespace Prisma {
      * @deprecated Use ProjectSandboxDefaultArgs instead
      */
     export type ProjectSandboxArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ProjectSandboxDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use checkpoint_blobsDefaultArgs instead
+     */
+    export type checkpoint_blobsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = checkpoint_blobsDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use checkpoint_migrationsDefaultArgs instead
+     */
+    export type checkpoint_migrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = checkpoint_migrationsDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use checkpoint_writesDefaultArgs instead
+     */
+    export type checkpoint_writesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = checkpoint_writesDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use checkpointsDefaultArgs instead
+     */
+    export type checkpointsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = checkpointsDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

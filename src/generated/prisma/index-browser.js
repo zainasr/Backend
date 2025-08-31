@@ -127,7 +127,9 @@ exports.Prisma.ProjectScalarFieldEnum = {
   name: 'name',
   userId: 'userId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  threadId: 'threadId',
+  latestCheckpointId: 'latestCheckpointId'
 };
 
 exports.Prisma.UserScalarFieldEnum = {
@@ -187,6 +189,40 @@ exports.Prisma.ProjectSandboxScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.Checkpoint_blobsScalarFieldEnum = {
+  thread_id: 'thread_id',
+  checkpoint_ns: 'checkpoint_ns',
+  channel: 'channel',
+  version: 'version',
+  type: 'type',
+  blob: 'blob'
+};
+
+exports.Prisma.Checkpoint_migrationsScalarFieldEnum = {
+  v: 'v'
+};
+
+exports.Prisma.Checkpoint_writesScalarFieldEnum = {
+  thread_id: 'thread_id',
+  checkpoint_ns: 'checkpoint_ns',
+  checkpoint_id: 'checkpoint_id',
+  task_id: 'task_id',
+  idx: 'idx',
+  channel: 'channel',
+  type: 'type',
+  blob: 'blob'
+};
+
+exports.Prisma.CheckpointsScalarFieldEnum = {
+  thread_id: 'thread_id',
+  checkpoint_ns: 'checkpoint_ns',
+  checkpoint_id: 'checkpoint_id',
+  parent_checkpoint_id: 'parent_checkpoint_id',
+  type: 'type',
+  checkpoint: 'checkpoint',
+  metadata: 'metadata'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -197,20 +233,24 @@ exports.Prisma.NullableJsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
 };
 
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
-};
-
-exports.Prisma.NullsOrder = {
-  first: 'first',
-  last: 'last'
 };
 exports.MessageRole = exports.$Enums.MessageRole = {
   USER: 'USER',
@@ -236,7 +276,11 @@ exports.Prisma.ModelName = {
   ProjectChatMessages: 'ProjectChatMessages',
   ProjectDB: 'ProjectDB',
   ProjectS3Service: 'ProjectS3Service',
-  ProjectSandbox: 'ProjectSandbox'
+  ProjectSandbox: 'ProjectSandbox',
+  checkpoint_blobs: 'checkpoint_blobs',
+  checkpoint_migrations: 'checkpoint_migrations',
+  checkpoint_writes: 'checkpoint_writes',
+  checkpoints: 'checkpoints'
 };
 
 /**

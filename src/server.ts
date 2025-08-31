@@ -3,6 +3,7 @@ import cors from "cors";
 import { createServer } from "http";
 import { sandboxController } from "./controllers/sandbox.js";
 import { SocketManager } from "./lib/socket.js";
+import { initializeCheckpointer } from "./lib/checkpointer.js";
 
 const app = express();
 const httpServer = createServer(app);
@@ -28,7 +29,19 @@ app.get("/health", (req, res) => {
 
 const PORT = process.env.PORT || 8000;
 
-httpServer.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`🔌 Socket.IO server initialized`);
-});
+async function startServer() {
+  try {
+    // Initialize checkpointer before starting server
+    await initializeCheckpointer();
+
+    httpServer.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`🔌 Socket.IO server initialized`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  }
+}
+
+startServer();
